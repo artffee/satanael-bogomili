@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>САТАНАЕЛ — Кодът на Богомилите</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0806;
+  --parchment: #f2e8d0;
+  --aged: #d9c89a;
+  --vellum: #ede0bc;
+  --gold: #b8933a;
+  --gold-light: #d4a843;
+  --gold-pale: #e8c878;
+  --crimson: #8b1a1a;
+  --deep-red: #5c0f0f;
+  --ember: #c44a1a;
+  --smoke: #2e2418;
+  --shadow: #150c00;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--parchment);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.9;
+  overflow-x: hidden;
+}
+
+/* ─── COVER ─── */
+#cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5rem 2rem;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 20%, #1c0d00 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, #0d0400 0%, transparent 60%),
+    #080604;
+  position: relative;
+  overflow: hidden;
+}
+
+#cover::before {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(184,147,58,.025) 80px, rgba(184,147,58,.025) 81px),
+    repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(184,147,58,.025) 80px, rgba(184,147,58,.025) 81px);
+  pointer-events:none;
+}
+
+#cover::after {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse 100% 100% at 50% 50%, transparent 30%, rgba(0,0,0,.5) 100%);
+  pointer-events:none;
+}
+
+.cover-inner { position:relative; z-index:1; max-width:700px; }
+
+.cover-stars {
+  font-size:1rem; letter-spacing:1.5rem;
+  color:var(--gold); opacity:.45;
+  margin-bottom:2.5rem;
+  animation: glow-pulse 5s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%,100%{ opacity:.3; text-shadow:none; }
+  50%{ opacity:.7; text-shadow:0 0 20px var(--gold); }
+}
+
+.cover-label {
+  font-family:'Cinzel',serif;
+  font-size:.7rem; letter-spacing:.6rem;
+  color:var(--gold); opacity:.6;
+  text-transform:uppercase;
+  margin-bottom:2rem;
+}
+
+.cover-title {
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(3.5rem,10vw,8rem);
+  font-weight:900;
+  color:var(--gold);
+  line-height:1;
+  letter-spacing:.04em;
+  text-shadow:
+    0 0 60px rgba(184,147,58,.6),
+    0 0 120px rgba(184,147,58,.2),
+    0 6px 30px rgba(0,0,0,.9);
+  margin-bottom:1.5rem;
+  animation: title-in 1.5s ease-out both;
+}
+
+@keyframes title-in {
+  from{ opacity:0; transform:translateY(40px) scale(.97); }
+  to{ opacity:1; transform:translateY(0) scale(1); }
+}
+
+.cover-rule {
+  width:420px; max-width:80vw; height:2px;
+  background:linear-gradient(90deg, transparent, var(--gold) 20%, var(--crimson) 50%, var(--gold) 80%, transparent);
+  margin:1.5rem auto;
+}
+
+.cover-subtitle {
+  font-family:'Cinzel',serif;
+  font-size:clamp(.9rem,2.5vw,1.5rem);
+  letter-spacing:.35em;
+  color:var(--aged);
+  text-transform:uppercase;
+  margin-bottom:3rem;
+}
+
+.cover-quote {
+  font-family:'IM Fell English',serif;
+  font-style:italic;
+  font-size:1.05rem;
+  color:var(--aged);
+  max-width:480px;
+  margin:0 auto 1.5rem;
+  padding:1.5rem 2rem;
+  border:1px solid rgba(184,147,58,.25);
+  background:rgba(0,0,0,.3);
+  line-height:1.7;
+}
+
+.cover-quote cite {
+  display:block; margin-top:.8rem;
+  font-style:normal;
+  font-family:'Cinzel',serif;
+  font-size:.65rem; letter-spacing:.25rem;
+  color:var(--gold); opacity:.7;
+}
+
+.cover-styles {
+  font-family:'Cinzel',serif;
+  font-size:.65rem; letter-spacing:.3rem;
+  color:var(--parchment); opacity:.4;
+  text-transform:uppercase;
+  margin:2rem 0;
+}
+
+.cover-btn {
+  font-family:'Cinzel',serif;
+  font-size:.8rem; letter-spacing:.45rem;
+  text-transform:uppercase;
+  color:var(--ink);
+  background:linear-gradient(135deg, var(--gold) 0%, var(--gold-pale) 50%, var(--gold) 100%);
+  border:none; padding:1.1rem 3.5rem;
+  cursor:pointer;
+  clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
+  transition:all .3s;
+  margin-top:1.5rem;
+  position:relative;
+}
+
+.cover-btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 40px rgba(184,147,58,.5);
+}
+
+/* ─── TOC OVERLAY ─── */
+#toc-overlay {
+  display:none;
+  position:fixed; inset:0;
+  background:rgba(5,3,1,.92);
+  z-index:500;
+  backdrop-filter:blur(12px);
+  overflow-y:auto;
+  padding:4rem 2rem;
+}
+
+.toc-wrap { max-width:560px; margin:0 auto; }
+
+.toc-heading {
+  font-family:'Cinzel Decorative',serif;
+  font-size:2rem; color:var(--gold);
+  text-align:center; margin-bottom:.5rem;
+}
+
+.toc-sub {
+  font-family:'Cinzel',serif;
+  font-size:.65rem; letter-spacing:.4rem;
+  color:var(--aged); opacity:.5;
+  text-align:center; margin-bottom:3rem;
+  text-transform:uppercase;
+}
+
+.toc-section { margin-bottom:1.5rem; }
+
+.toc-section-label {
+  font-family:'Cinzel',serif;
+  font-size:.6rem; letter-spacing:.5rem;
+  color:var(--crimson); opacity:.7;
+  text-transform:uppercase;
+  margin-bottom:.5rem;
+  padding-bottom:.3rem;
+  border-bottom:1px solid rgba(139,26,26,.3);
+}
+
+.toc-row {
+  display:flex; align-items:baseline; gap:1rem;
+  padding:.7rem .8rem;
+  cursor:pointer;
+  transition:all .2s;
+  border-radius:2px;
+}
+
+.toc-row:hover {
+  background:rgba(184,147,58,.08);
+  padding-left:1.5rem;
+}
+
+.toc-num {
+  font-family:'Cinzel',serif;
+  font-size:.65rem; color:var(--gold); opacity:.5;
+  min-width:2.5rem; flex-shrink:0;
+  letter-spacing:.1rem;
+}
+
+.toc-title-text {
+  font-size:1rem; color:var(--parchment);
+  flex:1;
+}
+
+.toc-subtitle-text {
+  font-size:.8rem; color:var(--aged); opacity:.6;
+  font-style:italic;
+  display:block; margin-top:.1rem;
+}
+
+.toc-close-btn {
+  display:block; margin:3rem auto 0;
+  font-family:'Cinzel',serif;
+  font-size:.7rem; letter-spacing:.4rem; text-transform:uppercase;
+  color:var(--parchment);
+  background:rgba(184,147,58,.12);
+  border:1px solid rgba(184,147,58,.3);
+  padding:.8rem 2.5rem; cursor:pointer;
+  transition:all .2s;
+}
+
+.toc-close-btn:hover { background:rgba(184,147,58,.25); }
+
+/* ─── READER SHELL ─── */
+#reader { display:none; }
+
+.top-bar {
+  position:sticky; top:0; z-index:200;
+  background:rgba(8,6,4,.92);
+  border-bottom:1px solid rgba(184,147,58,.15);
+  backdrop-filter:blur(16px);
+  padding:1rem 2rem;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem;
+}
+
+.bar-title {
+  font-family:'Cinzel',serif;
+  font-size:.65rem; letter-spacing:.35rem;
+  color:var(--gold); opacity:.7;
+  text-transform:uppercase;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+.bar-nav { display:flex; gap:.5rem; flex-shrink:0; }
+
+.bar-btn {
+  font-family:'Cinzel',serif;
+  font-size:.6rem; letter-spacing:.2rem; text-transform:uppercase;
+  color:var(--parchment);
+  background:rgba(184,147,58,.08);
+  border:1px solid rgba(184,147,58,.25);
+  padding:.45rem 1rem; cursor:pointer;
+  transition:all .2s; white-space:nowrap;
+}
+
+.bar-btn:hover { background:rgba(184,147,58,.2); border-color:var(--gold); }
+.bar-btn:disabled { opacity:.25; cursor:not-allowed; }
+
+.bar-count {
+  font-family:'Cinzel',serif;
+  font-size:.6rem; letter-spacing:.2rem;
+  color:var(--gold); opacity:.5;
+  white-space:nowrap;
+}
+
+/* ─── CHAPTER PAGE ─── */
+.ch-page { display:none; animation:ch-in .5s ease both; }
+.ch-page.active { display:block; }
+
+@keyframes ch-in {
+  from{ opacity:0; transform:translateY(16px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+.ch-inner { max-width:780px; margin:0 auto; padding:5rem 2rem 10rem; }
+
+.ch-label {
+  font-family:'Cinzel',serif;
+  font-size:.65rem; letter-spacing:.6rem; text-transform:uppercase;
+  color:var(--gold); opacity:.55;
+  text-align:center; margin-bottom:1.2rem;
+}
+
+.ch-title {
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.6rem,5vw,3rem);
+  color:var(--gold); text-align:center;
+  line-height:1.2; margin-bottom:.6rem;
+  text-shadow:0 0 30px rgba(184,147,58,.25);
+}
+
+.ch-sub {
+  font-family:'IM Fell English',serif;
+  font-style:italic; font-size:.95rem;
+  color:var(--aged); text-align:center;
+  opacity:.65; margin-bottom:2.5rem;
+}
+
+.ch-rule {
+  width:280px; height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto 4rem;
+}
+
+/* body text */
+p { margin-bottom:1.6rem; color:var(--parchment); font-weight:300; text-align:justify; hyphens:auto; }
+
+.dropcap::first-letter {
+  font-family:'Cinzel Decorative',serif;
+  font-size:5.5rem; float:left;
+  line-height:.72; margin-right:.12em; margin-top:.05em;
+  color:var(--gold);
+  text-shadow:0 0 25px rgba(184,147,58,.35);
+}
+
+strong { color:var(--gold-light); font-weight:600; }
+em { color:var(--aged); font-style:italic; }
+
+/* ornament breaks */
+.orb {
+  text-align:center; color:var(--gold);
+  font-size:1rem; letter-spacing:1.2rem;
+  margin:3rem 0; opacity:.35;
+}
+
+/* pull quote */
+blockquote {
+  font-family:'IM Fell English',serif;
+  font-style:italic; font-size:1.15rem;
+  color:var(--aged); text-align:center;
+  padding:1.5rem 3rem; margin:2.5rem auto;
+  max-width:580px;
+  border-top:1px solid rgba(184,147,58,.2);
+  border-bottom:1px solid rgba(184,147,58,.2);
+  position:relative;
+}
+
+blockquote::before {
+  content:'❝'; position:absolute;
+  top:-.9rem; left:50%; transform:translateX(-50%);
+  font-size:1.5rem; color:var(--gold);
+  background:var(--ink); padding:0 .5rem;
+  line-height:1;
+}
+
+/* flashback box */
+.flashback {
+  background:rgba(184,147,58,.04);
+  border-left:3px solid rgba(184,147,58,.5);
+  padding:2rem 2.5rem;
+  margin:3rem 0;
+  position:relative;
+}
+
+.flashback::before {
+  content:attr(data-label);
+  position:absolute; top:-.75rem; left:1.5rem;
+  background:var(--ink); padding:0 .8rem;
+  font-family:'Cinzel',serif;
+  font-size:.58rem; letter-spacing:.35rem;
+  color:var(--gold); opacity:.75;
+  text-transform:uppercase;
+}
+
+.flashback p { color:var(--vellum); font-style:italic; }
+
+/* science box */
+.science {
+  background:rgba(92,15,15,.12);
+  border:1px solid rgba(139,26,26,.35);
+  padding:2rem 2.5rem;
+  margin:3rem 0;
+  position:relative;
+}
+
+.science::before {
+  content:'◈  НАУЧНА БЕЛЕЖКА  ◈';
+  position:absolute; top:-.75rem; left:50%;
+  transform:translateX(-50%);
+  background:var(--ink); padding:0 1rem;
+  font-family:'Cinzel',serif;
+  font-size:.55rem; letter-spacing:.4rem;
+  color:var(--crimson); white-space:nowrap;
+}
+
+.science p { color:var(--vellum); font-size:.95rem; }
+
+/* dialogue */
+.speech { padding-left:1.8rem; border-left:2px solid rgba(184,147,58,.15); margin:.3rem 0; }
+.speaker-name {
+  font-family:'Cinzel',serif;
+  font-size:.6rem; letter-spacing:.25rem; text-transform:uppercase;
+  color:var(--gold); opacity:.7; margin-bottom:.2rem;
+}
+
+/* chapter end */
+.ch-fin {
+  font-family:'Cinzel',serif;
+  font-size:.6rem; letter-spacing:.4rem; text-transform:uppercase;
+  color:var(--gold); opacity:.4;
+  text-align:center; margin-top:4rem;
+}
+
+/* historical note */
+.hist-note {
+  margin-top:3rem; padding:2rem;
+  border-top:1px solid rgba(184,147,58,.15);
+  font-size:.88rem; color:var(--aged); line-height:1.7;
+}
+
+.hist-note-label {
+  font-family:'Cinzel',serif;
+  font-size:.6rem; letter-spacing:.4rem; text-transform:uppercase;
+  color:var(--gold); opacity:.55; margin-bottom:.8rem;
+}
+
+/* final end */
+.final-end {
+  font-family:'Cinzel Decorative',serif;
+  font-size:2rem; color:var(--gold); opacity:.45;
+  text-align:center; margin:4rem 0 2rem;
+}
+
+@media(max-width:600px){
+  .ch-inner{ padding:3rem 1.2rem 7rem; }
+  blockquote{ padding:1.2rem 1.5rem; margin:2rem 0; }
+  .flashback, .science{ padding:1.5rem 1.5rem; }
+  .dropcap::first-letter{ font-size:4rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ COVER ══════════════════ -->
+<div id="cover">
+  <div class="cover-inner">
+    <div class="cover-stars">✦ &nbsp; ✦ &nbsp; ✦ &nbsp; ✦ &nbsp; ✦</div>
+    <div class="cover-label">Роман за Тайното Учение</div>
+    <h1 class="cover-title">САТАНАЕЛ</h1>
+    <div class="cover-rule"></div>
+    <div class="cover-subtitle">Кодът на Богомилите</div>
+
+    <div class="cover-quote">
+      „В такава слава пребиваваше той, та управляваше небесните сили. Но гордостта го погуби и слезе в бездната и сам сотвори земята, небето, слънцето, луната и звездите..."
+      <cite>— Interrogatio Iohannis, ок. 12 в.</cite>
+    </div>
+
+    <div class="cover-styles">В стиловете на · Дан Браун · Жул Верн · Айзък Азимов · Артър Кларк ·</div>
+
+    <button class="cover-btn" onclick="openReader()">✦ &nbsp; Начало на Четенето &nbsp; ✦</button>
+  </div>
+</div>
+
+<!-- ══════════════════ TOC OVERLAY ══════════════════ -->
+<div id="toc-overlay">
+  <div class="toc-wrap">
+    <div class="toc-heading">Съдържание</div>
+    <div class="toc-sub">Сатанаел · Кодът на Богомилите</div>
+
+    <div class="toc-section">
+      <div class="toc-section-label">Увод</div>
+      <div class="toc-row" onclick="goTo(0)">
+        <span class="toc-num">—</span>
+        <span class="toc-title-text">Пролог: Кръвта в Библиотеката
+          <span class="toc-subtitle-text">Национална библиотека „Св. Св. Кирил и Методий" · 2:47 сутринта</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="toc-section">
+      <div class="toc-section-label">Първа Книга · Ръкописът</div>
+      <div class="toc-row" onclick="goTo(1)">
+        <span class="toc-num">I</span>
+        <span class="toc-title-text">Трето Евангелие
+          <span class="toc-subtitle-text">Думите, които не трябваше да бъдат написани</span>
+        </span>
+      </div>
+      <div class="toc-row" onclick="goTo(2)">
+        <span class="toc-num">II</span>
+        <span class="toc-title-text">Цар Петър и Светлото Тъмнило
+          <span class="toc-subtitle-text">България, 940–969 г. · Раждането на ереста</span>
+        </span>
+      </div>
+      <div class="toc-row" onclick="goTo(3)">
+        <span class="toc-num">III</span>
+        <span class="toc-title-text">Алгоритъмът на Ереста
+          <span class="toc-subtitle-text">Институт по квантова физика · Системата КОЗМА</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="toc-section">
+      <div class="toc-section-label">Втора Книга · Заговорът</div>
+      <div class="toc-row" onclick="goTo(4)">
+        <span class="toc-num">IV</span>
+        <span class="toc-title-text">Архивът
+          <span class="toc-subtitle-text">Рим · Кабинетът без Номер</span>
+        </span>
+      </div>
+      <div class="toc-row" onclick="goTo(5)">
+        <span class="toc-num">V</span>
+        <span class="toc-title-text">Базил Лекарят
+          <span class="toc-subtitle-text">Константинопол, 1118 г. · Огънят на Хиподрума</span>
+        </span>
+      </div>
+      <div class="toc-row" onclick="goTo(6)">
+        <span class="toc-num">VI</span>
+        <span class="toc-title-text">Двете Начала
+          <span class="toc-subtitle-text">Когато физиката и теологията говорят едно</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="toc-section">
+      <div class="toc-section-label">Трета Книга · Планината</div>
+      <div class="toc-row" onclick="goTo(7)">
+        <span class="toc-num">VII</span>
+        <span class="toc-title-text">Пътят към Родопите
+          <span class="toc-subtitle-text">Смолян · Дорково · В сърцето на горите</span>
+        </span>
+      </div>
+      <div class="toc-row" onclick="goTo(8)">
+        <span class="toc-num">VIII</span>
+        <span class="toc-title-text">Машината на Богомил
+          <span class="toc-subtitle-text">Под земята · Брат Теодосий · Machina Caeli</span>
+        </span>
+      </div>
+      <div class="toc-row" onclick="goTo(9)">
+        <span class="toc-num">IX</span>
+        <span class="toc-title-text">Сатанаел и Голямата Бездна
+          <span class="toc-subtitle-text">Дуализмът на Вселената · 13.8 милиарда години</span>
+        </span>
+      </div>
+      <div class="toc-row" onclick="goTo(10)">
+        <span class="toc-num">X</span>
+        <span class="toc-title-text">Нощта на Преследвачите
+          <span class="toc-subtitle-text">Четирима мъже в тъмнината</span>
+        </span>
+      </div>
+      <div class="toc-row" onclick="goTo(11)">
+        <span class="toc-num">XI</span>
+        <span class="toc-title-text">Изборът
+          <span class="toc-subtitle-text">Когато истината е по-тежка от живота</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="toc-section">
+      <div class="toc-section-label">Завършек</div>
+      <div class="toc-row" onclick="goTo(12)">
+        <span class="toc-num">—</span>
+        <span class="toc-title-text">Епилог: Тайната, Която Живее
+          <span class="toc-subtitle-text">Шест месеца по-късно · И хиляда години по-рано</span>
+        </span>
+      </div>
+    </div>
+
+    <button class="toc-close-btn" onclick="closeToc()">✦ &nbsp; Затвори &nbsp; ✦</button>
+  </div>
+</div>
+
+<!-- ══════════════════ READER ══════════════════ -->
+<div id="reader">
+  <div class="top-bar">
+    <div class="bar-title">САТАНАЕЛ · Кодът на Богомилите</div>
+    <div class="bar-nav">
+      <button class="bar-btn" id="prevBtn" onclick="prevCh()">← Назад</button>
+      <button class="bar-btn" onclick="openToc()">☰ Съдържание</button>
+      <button class="bar-btn" id="nextBtn" onclick="nextCh()">Напред →</button>
+    </div>
+    <div class="bar-count" id="barCount">1 / 13</div>
+  </div>
+
+<!-- ════════════ PROLOGUE ════════════ -->
+<div class="ch-page active" id="ch-0">
+<div class="ch-inner">
+  <div class="ch-label">Пролог</div>
+  <h2 class="ch-title">Кръвта в Библиотеката</h2>
+  <div class="ch-sub">Национална библиотека „Св. Св. Кирил и Методий" — Sofia, 2:47 сутринта</div>
+  <div class="ch-rule"></div>
+
+  <p class="dropcap">Единственото, което охранителят Боян Стоев намери на пода на Зала 4, беше разлята локва черно мастило и ботуш. Не изоставен ботуш — носен ботуш, с тъмносив шнур и поправена подметка — ботушът на д-р Иван Марков, завеждащ отдел „Средновековни ръкописи". Другият ботуш беше все още на крака на Марков. А Марков лежеше по лице върху голям дъбов плот, с лявата буза притисната към отворен пергаментен ръкопис, написан с такъв дреблив, плетеничест почерк, сякаш самите букви се боеха да бъдат видени.</p>
+
+  <p>Боян помисли първо, че старецът е заспал. Марков беше известен с нощните си набези в архива — колегите му го бяха заварвали неведнъж, дремещ над разгънати фолианти, с капнала книга в ръце, с измечтана усмивка на лице на осемдесетгодишен мъж, за когото историята е по-жива от настоящето. Боян се беше приближил, готов да потупа леко рамото му, готов да каже „Иван Кирилович, вкъщи трябва да ходите, не тук".</p>
+
+  <p>После видя кръвта.</p>
+
+  <p>Не беше много. Тя не беше пролята — нямаше следи от насилие, нямаше счупени предмети, нямаше следи от борба. Кръвта произхождаше от ушите — и двете едновременно — тясна, тъмна нишка, изсъхнала наполовина, сякаш нещо дълбоко отвътре беше избухнало. На шията имаше малко зачервяване — почти хирургически точно, с диаметъра на игла за кръвопреливане. По-нататък — нищо. Нито синини, нито порязвания, нито следи от борба.</p>
+
+  <p>Боян остана прав в продължение на цели тридесет секунди и гледа. После измъкна телефона и набра 112.</p>
+
+  <div class="orb">✦ ✦ ✦</div>
+
+  <p>Полицаите дойдоха след двадесет минути. Следователят — след още двадесет. Съдебният лекар, д-р Вера Стайкова, пристигна последна — в 3:41 — с кафе в ръка и онова изражение, с което хората, виждали твърде много смърт, посрещат нова. Тя прегледа тялото методично, без бързане, без коментари, докато фотографите зад нея работеха.</p>
+
+  <p>— Хеморагична смърт — каза накрая. — Мозъчна. Бърза. Не е претърпял болка. — Тя вдигна ръката на Марков и я огледа. — Виждате ли това? Точка на инжектиране. Субстанция, въведена директно в кръвоносен съд на шията. Не обикновена субстанция — каквото и да е, не е в базата ни данни. Ще трябва да изпратим проби.</p>
+
+  <p>Следователят Ангел Петров — четиридесет и две години, с небрежно вдяната риза и очи, свикнали да търсят онова, което не искат да го намерят — се наведе над ръкописа, без да го докосва.</p>
+
+  <p>— Какво е това?</p>
+
+  <p>— Пергамент. Много стар — каза д-р Стайкова. — По-стар от всичко, което съм виждала тук досега.</p>
+
+  <p>Петров погледна по-внимателно. Ръкописът беше отворен на страница, покрита с ситен, ъгловат почерк. Кирилица — но архаична, от онзи вид, с която Петров беше свикнал да се среща само в учебниците по история. В долния десен ъгъл — написано с по-ново мастило, с треперлива ръка — четири думи.</p>
+
+  <p>Думите бяха на латински. Петров не знаеше латински. Но имаше снимачна памет. Той ги прочете на глас, буква по буква:</p>
+
+  <blockquote>Tertium inveni. Certum est.</blockquote>
+
+  <p>— Намерих третото. Сигурно е — преведе вещественото лице, позвано на телефон, преди да пристигне следователят. Преводачката беше студентка по романски езици, извлечена от сън, с разрошена коса и паник в очите. — Или по-буквално: „Третото намерих. Сигурно е."</p>
+
+  <p>— Третото какво? — попита Петров.</p>
+
+  <p>Никой в стаята не знаеше.</p>
+
+  <div class="orb">✦ ✦ ✦</div>
+
+  <p>В 4:07 сутринта ръкописът беше внимателно поставен в пластмасов плик с цип и отнесен в склада за вещи доказателства. Камерата в коридора е записала влизането. Записала е и приятелски дружелюбния охранител, вписал кода в дневника. Записала е — три минути след изнасянето — тридесет секунди черен екран. Само тридесет секунди. После светлината се е върнала. Коридорът е изглеждал абсолютно същия.</p>
+
+  <p>В 4:12 сутринта телефонът на проф. Александър Вълчев от катедра „Средновековна история" на Софийски университет иззвъня.</p>
+
+  <p>Вълчев спеше в кабинета си — не е необичайно за него. Прекарваше нощите с по-голямо удоволствие сред книги и мапи, отколкото в апартамента на бул. Александър Стамболийски. Той се беше дрямнал с лице в монография за богомилизма, написана от покойния Дмитрий Ангелов, покрита с жълти самозалепващи листчета.</p>
+
+  <p>Той вдигна на второто позвъняване.</p>
+
+  <p>— Сашо. — Гласът беше на Петров. Познаваха се от университета, от едно и също поколение, от онова особено другарство, което се ражда, когато двама студенти са живели в един блок и са споделяли единствена тенджера с боб. — Трябва да дойдеш веднага. Имаме убит в библиотеката. Стар ръкопис. Думи, които никой не може да прочете. Твои хора казват, че може да е богомилски.</p>
+
+  <p>Вълчев потърси другото си очило. Намери го под монографията.</p>
+
+  <p>— Колко стар е ръкописът?</p>
+
+  <p>Пауза. Звук от движение.</p>
+
+  <p>— Нашият специалист казва: може би хиляда години. Но Сашо — пак пауза, по-тежка, — Марков е мъртъв. Иван Кирилович Марков.</p>
+
+  <p>Вълчев замря. Марков. Осемдесет и три години. Децата на болгарската медиевистика. Учителят му.</p>
+
+  <p>— Идвам — каза той.</p>
+
+  <p>Той намери другия ботуш под бюрото. Облече палтото. Погледна монографията на Ангелов — <em>Богомилството в България</em> — и я взе. Не знаеше защо. Нещо в него го накара.</p>
+
+  <p>Излезе в Sofia в 4:19 сутринта. Градът беше тих. Октомврийският вятър влачеше листа по булеварда. Луната стоеше ниско над Витоша, огромна и жълта, почти неприлично голяма — сякаш небето имаше какво да каже, но не можеше да намери думите.</p>
+
+  <div class="ch-fin">✦ Край на Пролога ✦</div>
+</div>
+</div>
+
+<!-- ════════════ CHAPTER I ════════════ -->
+<div class="ch-page" id="ch-1">
+<div class="ch-inner">
+  <div class="ch-label">Глава Първа</div>
+  <h2 class="ch-title">Трето Евангелие</h2>
+  <div class="ch-sub">„Питам те, Господи: преди тоя ангел да падне, в каква слава пребиваваше при Отца ти?" — Interrogatio Iohannis</div>
+  <div class="ch-rule"></div>
+
+  <p class="dropcap">Зала 4 на Националната библиотека беше запечатана с жълта лента. Вълчев я прекрачи без да пита разрешение. Петров го гледаше, без да го спира — знаеше, когато един историк е влязъл в режим, в който церемониите стават невидими.</p>
+
+  <p>Ръкописът беше все още на масата. Пластмасовият плик с него лежеше, сплескан, просветлен от лампата на изследователя. Вълчев се изправи пред него и не каза нищо в продължение на дълга минута.</p>
+
+  <p>Кирилицата беше стара. Много стара. Дори само за начинаещ медиевист беше ясно, че буквите принадлежат на онзи период, в който правописните норми тепърва се установяват — буквите са ъгловати, леко несигурни в ширините, с украса по началните букви на отделни секции, характерна за преславската книжовна школа от края на 10-ти до началото на 11-ти век. Пергаментът беше телешки — Вълчев можеше да го разпознае по цвета, по начина, по който мастилото беше малко изведено на повърхността. Не папирус. Не хартия. Истинска животинска кожа, обработена с вар, изгладена, изсушена и облагородена за писане.</p>
+
+  <p>— Сложи ми ръкавици — каза той на Петров. Не попита — каза, с онзи тон, в който исканията и заповедите са едно.</p>
+
+  <p>Петров му подаде нитрилни ръкавици. Вълчев ги нахлупи. После внимателно, с двете ръце, хвана пластмасовия плик и го постави под прякото осветление на изследователската лампа. Увеличи ъгъла. Наведе се.</p>
+
+  <p>Прочете.</p>
+
+  <p>Само пет реда. Само пет реда бяха видими, преди пликът да закрива останалото. Но тези пет реда бяха достатъчни.</p>
+
+  <p>Вълчев изправи гръб. Свали очилата. Избърса ги. Върна ги. Прочете отново. После се обърна към Петров с изражение, каквото Петров не беше виждал у него от деня, когато бяха разбрали на изпит по история, че хитлеровата армия не е побеждавана при Виена, а при Берлин.</p>
+
+  <p>— Ангеле — каза Вълчев тихо, — тоя ръкопис е невъзможен.</p>
+
+  <p>— Невъзможен как?</p>
+
+  <p>— Невъзможен по смисъл. Невъзможен по история. — Той посочи. — Тези думи. Тези точни думи. Аз ги знам. Знам ги от два известни ръкописа — единият е в Националната библиотека на Австрия в Хофбург, Виена. Датиран е от 12 до 13 век. Вторият е открит в архивите на Инквизицията в Каркасон, Южна Франция. Датиран от 14 век. И двата са на латински, защото са преписани от западноевропейски катари — последователи на богомилизма.</p>
+
+  <p>— А този? — попита Петров.</p>
+
+  <p>— Този е на старобългарски. Кирилица. Преславска школа. Което означава — Вълчев пое дъх, — или 10, или 11 век. Написан на езика, на който са говорели самите богомили. Написан от тях самите. — Той замлъча. — Ангеле. Съществуващите два ръкописа са преводи. Това е оригиналът.</p>
+
+  <div class="science" data-label="">
+    <p><strong>Interrogatio Iohannis</strong> — „Книгата на Тайната Вечеря" или „Въпросите на Йоан" — е единственото богомилско теологично съчинение, достигнало до нас. Написано вероятно преди 1190 г., то представя частен разговор между апостол Йоан и Христос по време на Последната Вечеря. В текста Христос разкрива тайната история на сътворението: Бог е имал двама сина — по-стария <strong>Сатанаел</strong> и по-младия Михаил. Сатанаел е управлявал небесните сили, но се е възгордял и е повел бунт. Изгонен от небето, той е сътворил материалния свят, е затворил ангелски души в тела от пръст и кал. Христос е дошъл, за да разруши тоя договор и да освободи душите. В края на времената те ще се върнат в Небето. Ватиканът е знаел за текста от 1208 г.</p>
+  </div>
+
+  <p>Петров се наведе и огледа пликa отново. Погледна думите в долния ъгъл.</p>
+
+  <p>— <em>Tertium inveni</em> — каза той. — „Намерих третото." Значи Марков е знаел, че търси трети ръкопис. И го е намерил. Тая нощ.</p>
+
+  <p>— И е убит за него — каза Вълчев. — В рамките на часове от намирането. Не случайно. Не ограбване. Убиецът е знаел какво е в тая зала и е дошъл точно заради него.</p>
+
+  <p>— Какво казват думите в ъгъла на пергамента? — попита Петров. — Онова, написано с по-ново мастило.</p>
+
+  <p>Вълчев внимателно наклони плика, за да вижда долния ъгъл под различен ъгъл на светлината. Буквите бяха по-тъмни, по-дебели — различно мастило, различен почерк. По стила — 16-ти или 17-ти век. Написани много по-late от самия ръкопис. Добавени от ръка, скрила нещо за бъдещите.</p>
+
+  <blockquote>Скрий го под планината. Нека спи, докато небесата не се отворят отново. Тогава ще дойде онзи, който ще разбере Двете Начала.</blockquote>
+
+  <p>— „Двете Начала" — повтори Петров.</p>
+
+  <p>— Богомилски термин — каза Вълчев. — Сред умереното крило на учението: Бог и Сатанаел. Двете начала на всичко съществуващо. — Той се изправи и се загледа в тавана. — Въпросът е: под коя планина? И кой я е скрил тук, в тая библиотека — и защо сега?</p>
+
+  <p>Отговорът дойде три часа по-късно — от посока, от която никой не го очакваше.</p>
+
+  <div class="orb">✦ ✦ ✦</div>
+
+  <p>В 7:30 сутринта Вълчев получи съобщение от д-р Ела Борисова. Те не бяха говорили от три месеца — откакто последния път бяха спорили за смисъла на апокрифната литература при едно конференциално вечер в НДК, без никакъв видим победител. Ела беше негова докторантка преди десет години. Сега ръководеше собствена лаборатория в Института по квантова физика и изкуствен интелект при БАН — нещо, за което Вълчев нямаше ясна представа какво точно правят вътре.</p>
+
+  <p>Съобщението беше кратко: „Прочетох за Марков. Имам нещо, свързано с богомилски текстове. Важно е. Ела."</p>
+
+  <p>Вълчев се обади веднага.</p>
+
+  <p>— Ела, откъде знаеш за богомилски текстове?</p>
+
+  <p>— От КОЗМА — каза тя. — Обяснявам лично. Ела при мен. Час.</p>
+
+  <p>Той дойде за четиридесет минути.</p>
+
+  <div class="ch-fin">✦ Край на Глава Първа ✦</div>
+</div>
+</div>
+
+<!-- ════════════ CHAPTER II ════════════ -->
+<div class="ch-page" id="ch-2">
+<div class="ch-inner">
+  <div class="ch-label">Глава Втора</div>
+  <h2 class="ch-title">Цар Петър и Светлото Тъмнило</h2>
+  <div class="ch-sub">България, 927–969 г. · Раждането на ереста в живота на народа</div>
+  <div class="ch-rule"></div>
+
+  <p class="dropcap">Следователят Петров отказа кафето на Ела и седна на ръба на стол в лабораторията с онзи вид, с който служебният дълг е изчерпил лимита му на търпение, но опитността му нашепва да остане. Вълчев стоеше до прозореца. Ела стоеше пред огромния монитор. На екрана имаше старобългарски текст — не пергамент, а дигитализиран фотографски запис, показващ страница с тесни редове и ситен почерк.</p>
+
+  <p>— За да разберете какво е намерил Марков — каза Вълчев, обръщайки се към Петров, — трябва да разберете какво са богомилите. Не като теологична категория. Като исторически факт.</p>
+
+  <p>Петров кимна. Вземи бележки мислено.</p>
+
+  <p>— Представете си България в края на 920-те години — каза Вълчев. — Цар Симеон Велики е умрял. Неговото царство е огромно. Той е воювал с Византия двайсет години — и почти винаги е побеждавал. Прослав е красив. Книгите се пишат. Литературата процъфтява. България е реален конкурент на Константинопол за доминация на Балканите.</p>
+
+  <div class="flashback" data-label="Преслав · Есента на 927 г.">
+    <p>Столицата лъщеше от бял камък и злато. Симеон беше построил църкви с купола, облечени в теракота и мозайки — дето гръцките майстори от Тесалия бяха донесли тайните на Константинополската архитектура и ги бяха приложили в земята на славяните. Монасите в скрипториумите преписваха гръцките отци — и правеха нещо повече: превеждаха ги. Климент Охридски и Наум Преславски бяха поставили основите на кирилицата. Книгите вече можеха да бъдат писани на езика на народа.</p>
+    <p>Но народът беше гладен.</p>
+    <p>Войните струваха скъпо. Болярите бяха пресмятали и сметката излизаше нечестна. Данъците растяха. Добивите падаха. Когато Симеон умря и синът му Петър I пое трона на деветнадесет години, той получи не империя — той получи огромно, изтощено тяло, от което всеки ухапа по парче.</p>
+  </div>
+
+  <p>— Под Петър I — продължи Вълчев, — България се свива видимо. Унгарците правят набези на север. Сърбите откъсват западните земи. Русите, в съюз с Византия, заплашват от изток. Самият Петър е достатъчно умен, за да не воюва — той се жени за Мария-Ирина, внучка на Byzantine император, и сключва мирен договор. Но миръ с Византия означава, че трябва да плаща. Триутьва. Постоянно.</p>
+
+  <p>— И вътре? — попита Петров.</p>
+
+  <p>— Вътре болярите притискат селяните. Църквата — само петдесет и две години след Покръстването — вече е забравила да бъде бедна. Свещениците живеят в палати. Обикновените хора плащат десятък на Бога и ренти на господаря. Ако са болни — плащат за изцеление. Ако са мъртви — плащат за погребение. Ако са родени — плащат за кръщение. Цялото съществуване е монетизирано в полза на двама господари: светския и духовния.</p>
+
+  <p>— Типично — каза Петров. — Ако смените имената, описвате днес.</p>
+
+  <p>— Типично и вечно — кимна Вълчев. — И тъкмо в такъв момент се появяват гениите на протеста. Не политическия — духовния. Такъв, когото не можеш да обвиниш в закона, защото говори за небето, а вие имате власт само на земята. Тъкмо тогава се появява <strong>свещеникът Богомил</strong>.</p>
+
+  <div class="flashback" data-label="Македония · около 940 г. сл. Хр.">
+    <p>Не знаем как е изглеждал. Не знаем точно откъде е. Знаем само, че около 940-950 г. в областта на Кутмичевица — вероятно около днешна Битоля — е започнал да проповядва. Не в катедрали. Не пред царя. Пред селяните, по полята, в малките вкопани хижи, при печката, в двора под ябълката.</p>
+    <p>Той не е имал кадило. Не е имал параман. Носил е проста черна дреха — като монах, но без монашески обет. И е говорил на езика на хората: директно, образно, без латинизми, без гръцка риторика.</p>
+    <p>„Плащате данък на Цезаря?" — питал е. „Не трябваше. Цезарят е дело Сатанаелово. На Бога не се дава злато — дава се молитва. И тя е безплатна."</p>
+    <p>Хората го слушали. И тръгвали след него.</p>
+  </div>
+
+  <p>— Неговото учение — каза Вълчев — е имало два слоя. Политически и теологичен. Политически: не плащайте на властимащите, защото те са слуги на злото. Теологичен: онова, което виждате — видимият свят — не е Божие дело. То е дело на паднал ангел, Сатанаел, по-стария Божи Син. Бог е създал само душите. Материята — пяното, плътта, земята, звездите — е Сатанаелово творение. Несъвършено. Паднало. Вторично.</p>
+
+  <p>— Откъде е взел тая идея? — попита Ела. Тя знаеше отговора, но искаше Вълчев да го каже за Петров.</p>
+
+  <p>— Не я е измислил. Тя е много по-стара. Манихейството е учило за вечен двубой между Светлината и Тъмнината от 3-ти век. Персийският мъдрец Мани — живял 216-274 г. след Христа — е разработил пълна система, в която материалният свят е затвор за частиците светлина, паднали от небето и затворени в материята. Павликяните — арменска секта — са пренесли подобни идеи в Балканите още в 8-ми век. Byzantine императорите са ги изселвали принудително в Тракия — около Пловдив — опитвайки се да ги неутрализират чрез разселване. Вместо това — разпространили са идеите им в самото сърце на България.</p>
+
+  <div class="science">
+    <p><strong>Манихейство и Дуализъм:</strong> Манихейството е едно от най-разпространените религиозни учения в света от 4-ти до 10-ти век. Неговото влияние е документирано от Китай до Испания. То учи за два принципа — Светлина (Бог) и Тъмнина (Материя) — като вечно противоборство. Богомилизмът е взел тази рамка, но я е радикално промений: при умерените богомили (т.нар. „български" поток) Сатанаел не е равен на Бог — той е <em>подреден</em> на Бога, негов паднал Син. Само при „драговишкия" поток (наречен по Драговица, Македония) Сатанаел се е разглеждал като независим принцип. Тази разлика ще породи по-нататък и двата вида западноевропейско катарство.</p>
+  </div>
+
+  <p>— Богомил е взел чуждия дуализъм и го е пречупил — каза Вълчев. — В неговата версия Сатанаел е <em>брат</em> на Христос. По-стар брат. Паднал, но все пак брат. Не чуждо зло — семейна трагедия. Падение на любимия. Изгнание на своя. Тая версия е много по-мощна от манихейската, защото е лична. Защото всеки човек е разбирал какво значи да имаш брат, тръгнал по грешния път.</p>
+
+  <p>— А по отношение на практиката? — попита Петров. — Те как са се молили? Какво са правили различно от православните?</p>
+
+  <p>— Всичко — каза Вълчев кратко. — Православието по тяхно време е имало богата, скъпа, йерархична система: катедрали, иконостаси, иконопочитание, свещеническо ръкоположение, тайнства, парични такси. Богомилите са премахнали всичко това. Не са строили черкви — тялото им е храм, казвали са те. Не са почитали кръста — кръстът е инструмент на мъчение, дело на Сатанаел. Не са почитали икони. Свещениците им са избирани от общността, без специална ординация. Литургията им е само молитвата „Отче наш", повтаряна редовно. Никакво сребро, никакво злато, никакво имущество.</p>
+
+  <p>— Анархия — каза Петров.</p>
+
+  <p>— Апостолско християнство — поправи Вълчев. — Те са твърдели, че са <em>истинското</em> християнство — онова, което е съществувало преди Константин, преди Рим, преди институцията. Козма Презвитер — православният свещеник, написал трактата срещу тях около 970 г. — ги е описал точно: „Учат своите да не се покоряват на господарите, хулят богатите, мразят царя, ругаят старейшините, обичат мерзко богу работещите на Цезаря."</p>
+
+  <p>Мълчание.</p>
+
+  <p>— И колко бързо се е разпространил? — попита Ела, въпреки че знаеше.</p>
+
+  <p>— По-бързо от чумата. По-трудно за спиране — каза Вълчев. — Около 950 г. цар Петър вече е толкова разтревожен, че пише до патриарх Теофилакт в Константинопол. Патриархът отговаря — изпраща катехизис, „как да разпознаете богомила". Но е твърде късно. Богомилите са навсякъде — в Македония, в Тракия, в Преслав. После ще тръгнат на запад. Ще стигнат Сърбия. После Босна. После Италия. После Южна Франция — катарите. За три века едно малко движение от Балканите ще зарази половин Европа.</p>
+
+  <p>— И Ватиканът ще реагира — каза Петров.</p>
+
+  <p>— С кръстоносен поход — каза Вълчев. — 1209 г. Crusade срещу катарите — Albigойският кръстоносен поход. Двадесет години война. Двеста хиляди мъртви. Инквизицията е създадена специално за тях.</p>
+
+  <p>Петров се изправи и постави чашата.</p>
+
+  <p>— Значи — каза той бавно — говорим за движение, за което Ватиканът е вдигнал кръстоносен поход. И някой е убил стария Марков, за да вземе ръкопис, свързан с това движение.</p>
+
+  <p>— Точно така.</p>
+
+  <p>— Нека да стана по-добре — каза Петров. — Кажи ми: в ръкописа какво точно се казва? Какво е толкова важно, че заслужава убийство?</p>
+
+  <p>Вълчев погледна Ела. Ела погледна монитора. После и двамата погледнаха Петров.</p>
+
+  <p>— За да разберем това — каза Ела, — трябва да ти разкажем за КОЗМА.</p>
+
+  <div class="ch-fin">✦ Край на Глава Втора ✦</div>
+</div>
+</div>
+
+<!-- ════════════ CHAPTER III ════════════ -->
+<div class="ch-page" id="ch-3">
+<div class="ch-inner">
+  <div class="ch-label">Глава Трета</div>
+  <h2 class="ch-title">Алгоритъмът на Ереста</h2>
+  <div class="ch-sub">Институт по квантова физика и изкуствен интелект — Системата КОЗМА открива невъзможното</div>
+  <div class="ch-rule"></div>
+
+  <p class="dropcap">КОЗМА беше кръстена по Козма Презвитер. Ела беше избрала това название с онова характерно чувство за историческа ирония, което притежаваше: Козма Презвитер е написал около 970 г. трактата <em>Беседа против богомилите</em> — единственото подробно описание на богомилското учение от православна страна. Противникът се е оказал най-добрият летописец на противника. Затова КОЗМА — изкуственият интелект, обучен да анализира средновековни текстове — беше наречена по него: тя разпознаваше в православните антибогомилски текстове следите на самото богомилско знание.</p>
+
+  <p>Системата работеше на осем монитора, свързани с квантово-хибриден процесор — нещо, за което Ела не обичаше да говори много с хора извън специалността. Накратко: КОЗМА можеше да обработи и сравни десетки хиляди средновековни документи едновременно, търсейки повтарящи се модели — лингвистични, математически, иконографски — с точност, недостижима за никой отделен изследовател.</p>
+
+  <p>— Преди три месеца — каза Ела, докато зареждаше интерфейса — ни бяха предоставени за дигитализация около шестстотин листа от различни фондове на библиотеката. Стари текстове — молитви, заклинания, кратък апокрифни фрагменти, без идентификация. КОЗМА ги обработи в рамките на четиридесет и осем часа.</p>
+
+  <p>— И? — попита Петров.</p>
+
+  <p>— И намери нещо, което не очаквахме. Не намери текстово съвпадение. Намери математически модел — скрит под текста.</p>
+
+  <p>Тя показа първия екран. Изображение на ръкопис — не пергамент, а лист хартия, по-стар от 15 век. Текстът беше молитвен — „Отче наш", на старобългарски. Но под него, видими само при ултравиолетово осветление и компютърна обработка, имаше знаци. Не случайни знаци. Символи.</p>
+
+  <p>— Петнадесет различни символа — каза тя. — Разпределени по всичките шестстотин листа с точна честота. Честотата не е произволна. КОЗМА установи, че следва математическа прогресия — числата на Фибоначи. Знакова система, скрита в сакрален текст. Стеганография от 15-ти или 16-ти век — тоест, написана след основния текст, но преди хартията да е попаднала в библиотеката.</p>
+
+  <div class="science">
+    <p><strong>Стеганографията</strong> — изкуството да се скрива информация в привидно невинен текст — е позната от Античността. Богомилите са имали остра причина да я практикуват: Козма Презвитер ги е обвинявал, че „добре умеят да се крият — свещениците им се обличат като православни монаси и мирянинте им лъжат ако ги питат." Само <em>съвършените</em> — духовната каста — са знаели цялото учение. За останалите е имало стъпала на посвещение. Тайното знание е предавано устно, в кодиран вид, в молитви и песни, чийто повърхностен смисъл е бил неутрален, а дълбокият — само за посветените.</p>
+  </div>
+
+  <p>— Какво казват символите? — попита Вълчев. Той чувстваше как нещо в гърдите му се стяга.</p>
+
+  <p>Ела смени екрана. На него се появи разгледана система — осемдесет символа, организирани в таблица с кодове до всеки.</p>
+
+  <p>— КОЗМА ги декодира, използвайки алгоритъм, базиран на астрономическа позиция. Не съвременна — стара система. Ориентирана спрямо Орион и Плеядите в конкретна дата. — Тя спря. — КОЗМА изчисли датата: 21 декември. Зимното слънцестоене.</p>
+
+  <p>— Символите са карта — каза Вълчев.</p>
+
+  <p>— Точно. Координати. Стари координати, описани в термините на астрономическите позиции на съзвездията в онова конкретно нощно небе. КОЗМА ги преобразува в съвременни GPS данни. И координатите водят... — тя кликна, — тук.</p>
+
+  <p>На голям монитор се появи топографска карта на Родопите. Дълбоко в планината — между Смолян и Доспат, там, където горите стават почти непроходими и само няколко черни пътя прорязват масива — светеше малко червено кръстче.</p>
+
+  <p>Вълчев се наведе и огледа.</p>
+
+  <p>— Там няма нищо. Нито селища, нито паметници, нито катастър на исторически обекти.</p>
+
+  <p>— Официалните карти — кимна Ела. — Но КОЗМА намери нещо в публичните LIDAR данни от 2019 г. — лазерно сканиране, направено за нуждите на горското стопанство и ерозийния контрол. При тези координати, под слой хумус и дърновина с дебелина около два метра, има правилни геометрични форми. — Тя смени изображението. — Природата не прави правилни геометрични форми.</p>
+
+  <p>Сканирането показваше горите от въздух — безбройни смърчи, изчезнали в сивосиния отсев на LIDAR данните. Но под тях — ясно, без съмнение — очертания. Кръгла структура. Стени. Коридори. Вкопано в земята, скрито под векове натрупан хумус и растителност.</p>
+
+  <p>— Колко голямо е? — попита Петров.</p>
+
+  <p>— Главната структура: около двадесет и пет метра в диаметър, кръгла. Около нея — периферни помещения или коридори, трудно е да се каже без сондажно проучване.</p>
+
+  <p>— Средновековен обект? — попита Вълчев.</p>
+
+  <p>— Предполагам. Но не е нанесен в никой регистър. Не е известен. Не е проучван. Никога. — Ела го погледна. — Сашо, ако ръкописът от библиотеката съдържа указания за тая структура, и ако тая структура е богомилска, ние говорим за...</p>
+
+  <p>— За нещо, което хиляда години никой не е намерил — каза той тихо.</p>
+
+  <p>Телефонът на Петров иззвъня. Той погледна, не отговори, изчака. После отново. Отговори, говори пет секунди, затвори.</p>
+
+  <p>— Ръкописът е изчезнал — каза той. — Преди час. От склада за вещи доказателства. Пликът е открит — изрязан с нещо прецизно, без следи. Видеото: тридесет секунди черен екран в точния коридор. Нищо повече.</p>
+
+  <p>Тишина в лабораторията.</p>
+
+  <p>— Те не знаят за картата — каза Ела бавно. — КОЗМА е анализирала шестстотин листа поотделно и е намерила кода в тях — не в самия ръкопис. Те са взели ръкописа, мислейки, че той е достатъчен. Но ключовите листа — карта от шестстотин фрагмента — са все още тук. — Тя посочи шкаф с дискове. — В тая лаборатория.</p>
+
+  <p>— Значи — каза Вълчев, — ние знаем накъде да вървим. Те не знаят.</p>
+
+  <p>— Все още — каза Петров.</p>
+
+  <p>Той стана и провери телефона. Написа нещо. Изпрати.</p>
+
+  <p>— Ще организирам охрана. Утре разсъмване — тръгваме за Родопите. — Погледна ги. — И двамата.</p>
+
+  <div class="ch-fin">✦ Край на Глава Трета ✦</div>
+</div>
+</div>
+
+<!-- ════════════ CHAPTER IV ════════════ -->
+<div class="ch-page" id="ch-4">
+<div class="ch-inner">
+  <div class="ch-label">Глава Четвърта</div>
+  <h2 class="ch-title">Архивът</h2>
+  <div class="ch-sub">Рим · Кабинетът без Номер · Същата нощ</div>
+  <div class="ch-rule"></div>
+
+  <p class="dropcap">Никой не знаеше колко стаи има в Апостолическия дворец. Официалните справочници говорят за около хиляда и четиристотин. Но хиляда и четиристотин е число, с което се говори на посетители. Истинският брой е по-голям — с десетки помещения, изградени в различни епохи, отстъпени, разпределени, преграждани и замазвани в продължение на осем века, така че сегашните им обитатели сами не биха могли да прокарат точна карта.</p>
+
+  <p>В единия от тях — четири нива под нивото на Ватиканската библиотека, достъпен само чрез асансьор без означение и стълбище, заключено с биометрична система без модел на пазара — имаше малка зала. Пет бюра. Сейф в стената. Единствен прозорец — фалшив, с LED осветление, имитиращо дневна светлина. Хората, работещи тук, бяха с псевдоними — по традиция, установена в 1318 г., всеки вземаше латинска дума, свързана с неговата функция.</p>
+
+  <p>Онзи, когото извикаха тази нощ, се казваше <strong>Архив</strong>.</p>
+
+  <p>Той беше на шейсет и три, с ръце, създадени за дирижентска палка или за скалпел — дълги, точни, с неприятно твърди стави. Той прочете доклада три пъти. После го остави на бюрото и не каза нищо в продължение на две минути. Хроника — по-младият, от другата страна на масата — изчака.</p>
+
+  <p>— Иван Марков е мъртъв — каза Архив накрая. — Ръкописът е иззет. Местните власти имат снимки, но не разбират какво е. Това е добре. — Той отвори папката. — Въпросът е дали Марков е бил само — пауза — колекционер. Или е бил и декодер.</p>
+
+  <p>— Нашите хора не са намерили нищо в неговия кабинет — каза Хроника. — Само стандартна академична документация. Нищо за координати, нищо за местоположения.</p>
+
+  <p>— Марков е работил тридесет и осем години в тая библиотека — каза Архив. — Ако е намерил третия ръкопис, той го е търсил дълго. Хора, търсещи дълго, не оставят следи в очевидни места. — Той затвори папката. — Но оставят следи в неочевидни.</p>
+
+  <p>Архив стана и отиде до стария шкаф в ъгъла. Ключ — верижка, скрита под ризата. Брава с два оборота. Вътре: дебела папка, пергаментена корица, с надпис на латин: <em>De secta Bulgarorum. 1208.</em></p>
+
+  <div class="flashback" data-label="Рим · 1208 г. — Папа Инокентий III и докладът за България">
+    <p>В личния архив на папа Инокентий III — монсеньор Архив го беше проучвал в продължение на осем години, преди да разбере какво точно чете — имаше кратко писмо, написано от доминикански пратеник, изпратен в България да проучи разпространението на ереста. Пратеникът е писал за много неща: за богомилите по пазарите, за съвършените, скриващи се в горите, за тяхното пристрастие към апокрифна литература.</p>
+    <p>Но на края на третата страница имаше нещо, което пратеникът сам не е разбирал. Той описваше — с думи, пресипнали от учудване — как водещите богомили са притежавали нещо, наречено от местните <em>machina caeli</em>. „Машина на Небесата." Пратеникът я описва като „уред от бронз и злато, по-голям от мъж, с кръгове, движещи се около кръгове, описващи движението на звездите." И добавя: „Те твърдят, че чрез нея разбират хода на душите и времената."</p>
+    <p>Инокентий III е подчертал тия думи два пъти и е написал на полето: „Намерете я."</p>
+    <p>Не са я намерили.</p>
+    <p>До сега.</p>
+  </div>
+
+  <p>— Ако Марков е намерил указание за местоположението на <em>machina caeli</em> — каза Архив, — тогава ние не говорим само за изгубен ръкопис. Говорим за нещо, което нашата институция търси от осем века.</p>
+
+  <p>Хроника погледна папката.</p>
+
+  <p>— Вие вярвате, че тя съществува?</p>
+
+  <p>Архив го погледна с онзи поглед, с който умните хора отговарят на очевидни въпроси.</p>
+
+  <p>— Когато Инокентий III го е написал, той е вярвал в нея. Кога Инквизицията е унищожила документацията за катарите в Лангедок, те са пазили едно нещо: описанията на <em>machina</em>. Катарите са описвали нейните функции — като астрономически инструмент, като мнемонична система за кодирано знание, като религиозен артефакт. Всяко следствено дело срещу Съвършените е питало едно и също: „Знаете ли за Машината?" Никой не е отговорил.</p>
+
+  <p>— Те са загинали мълчешком — каза Хроника.</p>
+
+  <p>— Много са загинали мълчешком — кимна Архив. — Но хиляда години на мълчание имат граница. — Той взе телефона. — Намерете ми проф. Александър Вълчев от Софийски университет. Той ще отиде там. Знам го. — Пауза. — Следете го. Само следете. Не правете нищо, преди да ми доложите.</p>
+
+  <p>Хроника кимна и излезе.</p>
+
+  <p>Архив остана сам. Той отиде до фалшивия прозорец и застана пред светлината. Знаеше — с тихата сигурност на образован мъж, живял дълго с една тайна — че хиляда години на потискане са имали само един ефект: учението е оцеляло. Не е забравено. Не е изчезнало. Просто е мълчало. Под земята. В планините. В молитвите, предавани от уста на ухо, без да се записват.</p>
+
+  <p>Богомилите са разбирали нещо, което Ватиканът не искаше да бъде разбрано широко: властта на институцията зависи от монопола над истината. Дай хората независим достъп до истината и институцията изгуби основанието си.</p>
+
+  <p>Архив нямаше намерение да допусне това.</p>
+
+  <p>Но в най-тъмната зона на съзнанието му живееше един стар въпрос — въпрос, задаван само насаме, само в такива нощи:</p>
+
+  <p><em>Ами ако богомилите са имали право?</em></p>
+
+  <div class="ch-fin">✦ Край на Глава Четвърта ✦</div>
+</div>
+</div>
+
+<!-- ════════════ CHAPTER V ════════════ -->
+<div class="ch-page" id="ch-5">
+<div class="ch-inner">
+  <div class="ch-label">Глава Пета</div>
+  <h2 class="ch-title">Базил Лекарят</h2>
+  <div class="ch-sub">Константинопол, 1118 г. · Огънят на Хиподрума · Последният Голям Учител</div>
+  <div class="ch-rule"></div>
+
+  <p class="dropcap">Вълчев обичаше да казва, че историята не се учи от датите. Историята се учи от хората. А от всички хора в богомилската история, живял и загинал между 950 и 1300 г., един го преследваше с особена устойчивост — не защото е бил най-важен, а защото е бил най-добре описан от враговете си.</p>
+
+  <p>Базил Лекарят.</p>
+
+  <p>Те седяха в кола по пътя към Смолян — Ела, Вълчев и Петров в предните места, двама от хората на Петров зад тях. Гората се сменяше с гора по прозорците. Вълчев говореше. Петров слушаше. Ела записваше.</p>
+
+  <p>— Базил е живял в Константинопол около 1100-1118 г. — каза Вълчев. — Лекар по занятие. Монах по облекло. Но богомил по вяра. Около него се събрал кръг от дванадесет ученика — точно дванадесет, никак не случайно. Анна Комнина — дъщерята на Алексий I, написала Алексиадата — го описва подробно: „мъж на около петдесет и пет, с реденко брадичка, тънък, пъргав, с очи, в които имаше нещо, с което смяташе, че те виждат по-надалеч от тебе."</p>
+
+  <div class="flashback" data-label="Константинопол · 1118 г. · Последната Вечеря на Базил">
+    <p>Алексий Комнин беше чувал за Базил от години. В Константинопол — огромен, смешан, космополитен градски организъм с население от около четиристотин хиляди — богомилите бяха навлезли дълбоко. Не само сред простите хора. Сред аристократите. Сред чиновниците. Сред самите монаси.</p>
+    <p>Алексий разработи план с внимателно търпение. Той накара доверен човек да потърси Базил — уж като кающ се, уж търсещ духовна насока. Месеци на разговори. Месеци на мнима дружба. После Алексий лично го покани на частна среща в двореца — само двамата, каза, за да обсъдят учението му. Базил дойде. Не защото беше наивен. Защото беше учил учениците си, че смъртта не е страшна — тялото е Сатанаелово, душата е Господня.</p>
+    <p>Зад пердето на тронната зала стояха четирима писари, готови да записват. Базил говори три часа — пълно, подробно, без да крие. Анна Комнина записва: „Разказваше с наглост и дръзновение, сякаш не ни виждаше, а четеше пред ученици."</p>
+    <p>Алексий го арестува сам.</p>
+  </div>
+
+  <p>— Процесът е бил дълъг — продължи Вълчев. — Алексий е искал да разбере всичко. Базил е бил предложено помилование срещу отричане. Той е отказал. Анна Комнина описва последния му отговор пред Алексий: „Тялото е Сатанаелово дело. Какво може да направи огънят с Сатанаелово дело? Само ще го ускори към края му."</p>
+
+  <p>— Изгорили са го — каза Петров. Не като въпрос — като констатация.</p>
+
+  <p>— На хиподрума. Публично. Пред хиляди. Алексий е смятал, че показното изгаряне ще спре движението. Вместо това — станало е обратното. Мъченикът винаги е по-мощен от живото учение.</p>
+
+  <p>— Дванадесетте ученика? — попита Ела.</p>
+
+  <p>— Разпилени. Преследвани. Убити — двама или трима. Останалите — избягали. — Вълчев замълча. — Поне единият е стигнал чак до Прованс, в Южна Франция. Той е пренесъл текстовете. Оттам — катарите. Оттам — Инквизицията.</p>
+
+  <p>— А Машината? — попита Петров неочаквано. — Споменахте нещо за машина.</p>
+
+  <p>Вълчев и Ела се спогледаха.</p>
+
+  <p>— Откъде знаете? — попита Ела.</p>
+
+  <p>— Казахте го в лабораторията. Нещо за <em>machina caeli</em>.</p>
+
+  <p>— Тя е описана в доминиканския доклад до Инокентий III от 1208 г. — каза Вълчев. — „Машина на небесата" — астрономически инструмент, по-голям от мъж, от бронз и злато, с концентрични кръгове, описващи движението на небесните тела. Богомилите са я притежавали — или поне нейното тайно местоположение е знаел Базил.</p>
+
+  <p>— И вие смятате, че тя е там, накъдето ни водят координатите.</p>
+
+  <p>— Смятам, че хиляда години тя е лежала под земята в Родопите и никой не я е намерил — каза Вълчев. — Отговорът за „защо" е прост: никой не е знаел точно накъде да търси. А координатите са скрити в шестстотин фрагмента, разпилени между стотици ръкописи. Без КОЗМА — без алгоритъм, обработващ паралелно — нямаше как.</p>
+
+  <p>— Марков го е разбрал — каза Ела. — По стария начин. Тридесет и осем години четене. Без алгоритъм. Само с ум и търпение.</p>
+
+  <p>Тишина в колата. Пътят се виеше нагоре между смърчи. Гората потъмняваше.</p>
+
+  <p>— Той е убит за нея? — попита Петров.</p>
+
+  <p>— Убит е, за да не стигне до нея — каза Вълчев. — Разликата е важна. Убийството е превантивно — не наказателно. Те не са знаели, че той вече е оставил следи. Не са знаели за КОЗМА. Мислели са, че убийството слага край на нишката.</p>
+
+  <p>— Значи са объркали — каза Петров.</p>
+
+  <p>— Точно така. — Вълчев погледна картата. — Нишката продължава. Ние сме нейното продължение.</p>
+
+  <div class="ch-fin">✦ Край на Глава Пета ✦</div>
+</div>
+</div>
+
+<!-- ════════════ CHAPTER VI ════════════ -->
+<div class="ch-page" id="ch-6">
+<div class="ch-inner">
+  <div class="ch-label">Глава Шеста</div>
+  <h2 class="ch-title">Двете Начала</h2>
+  <div class="ch-sub">Когато физиката и теологията срещат едно и също</div>
+  <div class="ch-rule"></div>
+
+  <p class="dropcap">Нощта ги завари в малко хотелче в Смолян — Петров настоя за нощувка, не за комфорт, а за сигурност. Те трябваше да знаят за какво точно отиват, преди да тръгнат. Ела разпали лаптопа на масата в стаята, Вълчев разтвори монографията на Ангелов, Петров стоеше при прозореца с кафе и гледаше тъмната улица — не от романтични подбуди, а защото хората, обучени да следят, следят и когато са извън работа.</p>
+
+  <p>— Имам нужда да ви обясня нещо — каза Ела. — Нещо, за което не съм писала нищо. Нещо, което КОЗМА намери и аз не публикувах, защото... не знаех как.</p>
+
+  <p>— Говори — каза Вълчев.</p>
+
+  <p>Тя взе тефтера. Обърна го към тях. На страницата имаше уравнения — и до тях, с друг цвят, написани ръчно, думи на старобългарски.</p>
+
+  <p>— Преди пет години сравних богомилската космогония с квантовата механика. Формално. С уравнения. Не метафорично — математически. И резултатите бяха дълбоко неудобни.</p>
+
+  <p>— Неудобни как? — попита Петров, без да се обръща от прозореца.</p>
+
+  <p>— Богомилите казват: Бог е нематериален, невидим, абсолютен, съществуващ преди материята и извън нея. Сатанаел е паднал — и в акта на падението си е „сотворил" материалния свят. Следователно: материята е вторична творба. Несъвършена. Паднала от по-висша реалност. — Тя въведе нещо на клавиатурата. На екрана се появи диаграма. — Сега: квантова физика.</p>
+
+  <div class="science">
+    <p><strong>Квантовата физика и природата на материята:</strong> Съвременната физика установява, че видимата материя — всичко, което можем да видим, докоснем и измерим — представлява само около <strong>5%</strong> от общото съдържание на Вселената. Останалото: около 27% е „тъмна материя" и около 68% е „тъмна енергия" — субстанции, за чиято природа нямаме пълна теория. Те не излъчват, не отразяват и не поглъщат светлина. Съществуват само чрез гравитационния ефект, който оказват. Ако богомилите са описвали материалния свят като несъвършен, паднал и вторичен — при буквална интерпретация числата им дават зловеща подкрепа: онова, което Сатанаел е „направил" и което е видимо, е малцинство от реалността.</p>
+  </div>
+
+  <p>— Освен това — продължи Ела — богомилската идея за „душата като затворен ангел" в материалното тяло е удивително близка до квантовото разбиране за информацията. Роджър Пенроуз — математик и физик — е предложил хипотезата, че съзнанието е квантово явление: информация, закодирана в квантови процеси в микротубулите на неврона. Информация, която при смъртта на тялото не изчезва — разсейва се. Не унищожена, а разредена. Разпространена в Вселената. Математически — запазена.</p>
+
+  <p>— Безсмъртна информация — каза Вълчев тихо.</p>
+
+  <p>— Безсмъртна по принцип. Само тялото умира. Информацията не. — Ела затвори тефтера. — Богомилите са казвали: само душата е Господня. Тялото е Сатанаелово, тленно, временно. Когато тялото умре, душата се завръща при Господа. Квантовата информация, след деккохеренцията, се разсейва в Вселената. В двата случая: нещото, което „ти" си, не свършва с края на тялото.</p>
+
+  <p>Петров се обърна от прозореца.</p>
+
+  <p>— Чакай — каза той. — Ти ми казваш, че средновековна секта е описала правилно квантова физика?</p>
+
+  <p>— Не „правилно" — каза Ела внимателно. — Казвам, че е използвала различен метаезик за нещо, до което квантовата физика е стигнала по различен път. Ако ги наредим едновременно:</p>
+
+  <p style="padding-left:2rem; font-style:italic; color:var(--vellum);">„Бог е нематериален" = Реалността е предимно нематериална (95% тъмна материя/енергия)<br>
+  „Сатанаел е сотворил материята" = Видимата материя е вторичен, несъвършен ред<br>
+  „Душата е ангел, затворен в тяло" = Съзнанието е квантова информация в материален носител<br>
+  „Смъртта е освобождение" = Деккохеренцията освобождава квантовата информация</p>
+
+  <p>— Не твърдя — добави тя, — че Богомил е предсказал квантовата механика. Твърдя, че е стигнал до дълбока интуиция за природата на реалността по пут, различен от научния, но в много отношения водещ до сходни изводи.</p>
+
+  <p>Вълчев гледаше тавана.</p>
+
+  <p>— Гениите на историята — каза той, — не са имали нужда от лаборатории. Архимед не е имал компютри. Евклид не е имал тригонометрия. Те са имали само разум и достатъчно тишина, за да го чуят. Богомил е имал нещо дори по-просто: гнева на бедния човек срещу несправедлива вселена. И е задал въпроса, на който само философите и физиците все още се мъчат: <em>Защо изобщо има нещо, а не нищо?</em></p>
+
+  <p>— И ако Машината не е само астрономически инструмент — каза Ела, — ако тя кодира нещо повече — математически принципи, числени константи — тогава намирането й може да промени разбирането ни за онова, което богомилите реално са знаели.</p>
+
+  <p>Петров провери часовника.</p>
+
+  <p>— 23:45. На разсъмване тръгваме. — Той зарови пистолета по-дълбоко под якето. — Но имам едно условие.</p>
+
+  <p>— Какво? — попита Вълчев.</p>
+
+  <p>— Никой не ми казва, когато намерим нещо, „казах ти." Не обичам.</p>
+
+  <p>Ела потисна усмивка.</p>
+
+  <p>— Договорено.</p>
+
+  <div class="ch-fin">✦ Край на Глава Шеста ✦</div>
+</div>
+</div>
+
+<!-- ════════════ CHAPTER VII ════════════ -->
+<div class="ch-page" id="ch-7">
+<div class="ch-inner">
+  <div class="ch-label">Глава Седма</div>
+  <h2 class="ch-title">Пътят към Родопите</h2>
+  <div class="ch-sub">Смолян — Дорково — В сърцето на горите · Разсъмване, 6:12 сутринта</div>
+  <div class="ch-rule"></div>
+
+  <p class="dropcap">Пътят свърши след Дорково. Не защото асфалтът свърши — въпреки, че и той свърши — а защото черният горски път, по който Петровата кола изкопа колеи в глинестата почва, бе достигнал до точка, в която дори сензорът за колата спря да смята, че е на пат и започна да предлага завой.</p>
+
+  <p>Петров спря колата. Те слязоха. Октомврийската горска утрин ги облъхна — студена, пропита с влага и с онзи особен смоляно-земен мирис на Родопска гора, несъществуващ никъде другаде по света. Светлината идваше отбочно между стволовете — оранжева, ниска, изцеждаща дугите от тъмносиньото небе.</p>
+
+  <p>— Три километра пеша — каза Петров. Той носеше армейска раница с оборудване и пистолет, видим под якето. Двамата му колеги бяха позади.</p>
+
+  <p>— Посоката? — попита Ела.</p>
+
+  <p>— Юг-югоизток. Следвайте го. — Тя погледна телефона — картата на LIDAR сканирането. — Там.</p>
+
+  <p>Гората беше стара. Не просто стара — <em>праисторически</em> стара, ако такъв термин може да се приложи към дърво. Смърчовете бяха с обиколка по три метра, с клони, чиито долни краища лежаха на земята, образувайки зелени тунели. Мъхът покриваше всичко — камъни, паднали стволове, ниски хребети — с такава дебелина, че всяка стъпка беше пружинирана. Птиците мълчаха. Едва се чуваше далечен поток.</p>
+
+  <p>— Богомилите са избирали такива места — каза Вълчев тихо, докато вървеше. — Те не са строили катедрали. Планините и горите са ги смятали за по-свещени от всяка издигната от ръце сграда. Козма Презвитер ги е обвинявал именно за тая практика — казвал им, че молитвата трябва да бъде в черква, не под дърво.</p>
+
+  <p>— Те са отговорили? — попита Ела.</p>
+
+  <p>— Разбира се. Тяхното учение е, че тялото е храм. И ако тялото е храм, то молитвата може да се извърши навсякъде, където тялото е. А Бог е навсякъде — освен в онова, което Сатанаел е направил. Сградите — материя, злато, камък — са Сатанаелово. Горите са просто гори.</p>
+
+  <p>На втория километър Ела спря рязко.</p>
+
+  <p>— Вижте тук.</p>
+
+  <p>Тя коленичи до поредица от камъни — от пръв поглед просто камъни, разпръснати из мъха. Но когато ги огледаш по-внимателно, виждаш: те са редени. Правилно. С прецизност, характерна не за природата, а за ръката. Плоски, гладко обработени камъни, положени в линия с ширина около половин метър.</p>
+
+  <p>— Пътека — прошепна тя.</p>
+
+  <p>Вълчев коленичи до нея. Разгреба леко мъха от горния ред. Под него — камъни. Под тях — повече камъни. И по страничния ръб на един от тях: буква.</p>
+
+  <p>— Глаголица — каза той.</p>
+
+  <p>Петров се наведе.</p>
+
+  <p>— Можеш ли да я четеш?</p>
+
+  <p>— Частично. — Вълчев огледа знака. — Само буква. „Д" в глаголица. Указателен знак. Посочва нагоре по склона.</p>
+
+  <p>— Значи е пътека — потвърди Петров. — С маркировка. Стара маркировка.</p>
+
+  <p>— По-стара от кирилицата в широка употреба — каза Вълчев. — Глаголицата е замествана от кирилицата масово след 893 г. Ако тая пътека е маркирана с глаголица, тя е правена или преди 893 г., или — и по-вероятно — умишлено с архаичен шрифт, за да бъде нечетима за повечето. Ключ, скрит в очевиден знак.</p>
+
+  <p>Те тръгнаха нагоре по пътеката. Горатa се сгъстяваше. Склонът ставаше по-стръмен. Петров провери часовника — 7:34. Пет минути по-нататък, без предупреждение, горатa се разтвори и те излязоха в поляна.</p>
+
+  <p>Поляната беше кръгла. Трева — не нискорасла, а висока, сребристозелена, с роса. По периферията: камъни, наредени в правилен кръг. Не случайни камъни — обработени, сравнително плоски, с ширина около петдесет сантиметра. Дванадесет камъни. В центъра на поляната: влоубена форма в земята — правилен кръг, по-ниска от останалото с може би петнадесет сантиметра, с тревата по-тъмна там, влажна, сякаш подхранвана отдолу.</p>
+
+  <p>И в центъра на тая вдлъбнатина: каменна арка.</p>
+
+  <p>Не висока — около метър и осемдесет. Два вертикални блока и един хоризонтален. По всяка страна — плътно покрита с лишей и мъх — надпис. Дълъг. В два реда. Смесена глаголица и кирилица.</p>
+
+  <p>Вълчев се приближи. Ела светна фенерче. Петров остана назад, с очи в гората.</p>
+
+  <p>Вълчев четеше бавно — буква по буква, преминавайки от един ред в следващия, дишайки тихо.</p>
+
+  <p>После се изправи. Очите му бяха влажни. Не от тъга — от онова особено вълнение, което историкът изпитва, когато прочете нещо, написано за него лично от хора, живели хиляда години по-рано.</p>
+
+  <blockquote>„Тук Сатанаел свършва. Тук Светлината започва. Влез само ако душата ти е свободна от веригите на плътта и очите ти виждат и двете начала."</blockquote>
+
+  <p>Тишина. Само горатa и ветрецът.</p>
+
+  <p>— Намерихме го — каза Ела.</p>
+
+  <p>Звукът зад тях беше съвсем лек — стъпка в листата, прецизна, умишлена. Петров се завъртя с вдигнат пистолет.</p>
+
+  <p>От гората излезе старец.</p>
+
+  <p>Много стар. В черна роба — по-стара от петдесет години, избеляла по краищата. С посох от смърч. Ниски обувки, мокри от росата. Очи — светли, почти прозрачни, водно-сиви, гледащи без страх, без изненада, с онова търпеливо спокойствие на хора, очаквали нещо дълго.</p>
+
+  <p>— Сложете оръжието — каза той тихо, на много правилен, леко архаичен български. — Тук никой никого не заплашва.</p>
+
+  <p>— Кой сте? — попита Петров, без да свали пистолета.</p>
+
+  <p>Старецът пристъпи два крачки. Светлото утринно слънце го облъхна по лицето.</p>
+
+  <p>— Казват ми брат Теодосий. — Той погледна арката. После ги погледна. — Вие прочетохте надписа. Значи сте имали право да дойдете. — Пауза. — Влезте. Аз ще ви покажа.</p>
+
+  <div class="ch-fin">✦ Край на Глава Седма ✦</div>
+</div>
+</div>
+
+<!-- ════════════ CHAPTER VIII ════════════ -->
+<div class="ch-page" id="ch-8">
+<div class="ch-inner">
+  <div class="ch-label">Глава Осма</div>
+  <h2 class="ch-title">Машината на Богомил</h2>
+  <div class="ch-sub">Под земята · Брат Теодосий · Machina Caeli</div>
+  <div class="ch-rule"></div>
+
+  <p class="dropcap">Под арката имаше стъпала. Не широки — по един човек. Отсечени в скалата с инструменти, чиято прецизност ясно надхвърляше онова, което средновековният инструментариум обичайно позволява. Те слизаха надолу — четиридесет и пет степени наклон, бавно, с факлата на Теодосий пред тях. Въздухът ставаше по-сух с всяка стъпка, по-топъл. Лишай изчезваше. Мъхът изчезваше. Камъкът ставаше по-гладък, почти полиран.</p>
+
+  <p>— Колко дълго пазите това място? — попита Ела, докато слизаха.</p>
+
+  <p>— Нашата линия не се е прекъсвала от 1118 г. — каза Теодосий без да се обръща. Гласът му беше спокоен, без усилие, като на човек, разказвал тоя разказ много пъти. — Годината, в която изгориха Базил Лекаря на хиподрума в Константинопол. Тогава тридесет и двама от неговите ученика тръгнаха. Двадесет и осем стигнаха тук. Четирима умряха по пъта. Те донесоха Машината — на части. Всяка от четирима различни пазители. Никой не е знаел цялото. Само Базил е знаел цялото.</p>
+
+  <p>— Базил е бил мъртъв — каза Вълчев.</p>
+
+  <p>— Да. Но е оставил Книгата. Книга от числа — не текст, не теология. Числа. Координати. Инструкции за сглобяване. Тя е пренесена отделно, от петия пазител — жена, за когото нямаме дори точно потомство. Знаем само, че е пристигнала тук, три месеца след останалите, с Книгата скрита в дрехите. — Теодосий спря пред голяма каменна врата. — Тук.</p>
+
+  <p>Вратата беше от гранит — един блок, около три метра на два, с два стоманени тлъбки. Теодосий пъхна посоха в специален механизъм в стената — кованожелезен, смазан наскоро. Нещо щракна. Вратата се плъзна — не на шарнири, а по надлъжни канали в пода, без звук, с прецизността на добра инженерия.</p>
+
+  <p>Зад нея — зала.</p>
+
+  <div class="orb">✦ ✦ ✦</div>
+
+  <p>Вълчев не беше сигурен как да я опише. По-нататък разбра, че думата „зала" е неточна — по-скоро „ротонда". Кръгла стая, около двадесет и пет метра в диаметър. Покривът — куполен, дванадесет метра. По стените — дълбоки ниши, всяка с изображения. Не стенописи — релефи, вдлъбнати в скалата с такава прецизност, такава дълбочина и детайл, каквито не бе виждал на нито едно средновековно място.</p>
+
+  <p>Звезди. Планети. Орбити. Числа — изписани не с арабски, не с римски цифри, а с особени символи, напомнящи едновременно глаголица и нещо по-старо. В отделни ниши — фрагменти от текст. Текстове, за чийто правопис Вълчев нямаше незабавна категория — не Преслав, не Охрид, не Търново. Нещо предходно.</p>
+
+  <p>И в центъра — Машината.</p>
+
+  <p>Тя беше по-голяма от описанията. Армиларна сфера по форма — астрономически инструмент, познат от Птолемей — но десет пъти по-комплексна. Осем концентрични пръстена от бронз, всеки с различна дебелина, всеки гравиран по целия ръб с символи. Под всеки пръстен — малки зъбни колела, свързани помежду си в механизъм, позволяващ на всеки пръстен да се движи независимо. И в абсолютния център: сфера от тъмен метал — почти черен — с диаметър около трийсет сантиметра.</p>
+
+  <p>— Какво е? — прошепна Ела.</p>
+
+  <p>— Космосът — каза Теодосий. — Богомилският космос. — Той пристъпи и докосна въртящия механизъм. Пръстените се завъртяха — бавно, без скърцане, смазани по нещо, нанасяно редовно. — Осемте пръстена са осемте сфери. Седемте вътрешни сфери са материалните небеса — седемте планети от антична астрономия: Луна, Меркурий, Венера, Слънце, Марс, Юпитер, Сатурн. Те са пазени от демони — слуги на Сатанаел, преграждащи пътя на душата при нейното изкачване след смъртта. Осмата — огромният, неподвижен пръстен отвън — е истинското небе. Небето на Отца.</p>
+
+  <p>— Гностична космология — каза Вълчев. — Позната от 2-ри и 3-ти век. Валентин, Мани, Марк. Стандартна за...</p>
+
+  <p>— Чакайте — каза Ела. Тя се беше приближила до Машината с фенерче и разглеждаше надписите по вътрешния ръб на четвъртия пръстен. — Вижте тия числа. — Тя сочеше последователност от символи, повтаряща се три пъти по пръстена. — КОЗМА ги разпозна. Тия символи са в базата й.</p>
+
+  <p>Вълчев се приближи. Огледа. Ела снима с телефона.</p>
+
+  <p>— Кои са? — попита Петров.</p>
+
+  <p>Ела снима внимателно и заредете в телефона алгоритъм — офлайн версия на КОЗМА, инсталирана специално за изток. Изчака. После пое дъх.</p>
+
+  <p>— 1.618. — Тя вдигна очи. — Златното сечение. Числото Phi.</p>
+
+  <p>— Средновековните майстори са го знаели — каза Вълчев. — Готическите катедрали...</p>
+
+  <p>— Чакайте. — Ела сочеше вторгия пръстен. — Тоя. Тия символи.</p>
+
+  <p>Нова снимка. Нова обработка. По-дълго изчакване.</p>
+
+  <p>— 6.674 умножено по 10 на минус единадесета степен.</p>
+
+  <p>Мълчание в залата.</p>
+
+  <p>— Гравитационната константа — прошепна Вълчев. — Коефициентът в закона на Нютон за гравитацията.</p>
+
+  <p>— Нютон е роден 1643 г. — каза Ела тихо. — Тая Машина е правена около 1100 г.</p>
+
+  <p>Мълчание, по-дълбоко от предишното.</p>
+
+  <p>— Или — каза Теодосий спокойно, от ъгъла, — Базил Лекарят не е стигнал до тия числа по Нютоновия път. Той е стигнал по друг. Той е питал: ако материята е Сатанаелово дело, ако тя е несъвършена, ако е вторична — то трябва да има <em>мярка</em> за нейната несъвършеност. Мярка, заложена в самата нея, от самия Сатанаел в момента на падението. Константа на несъвършенството. — Пауза. — Той я е намерил.</p>
+
+  <p>Ела разглеждаше третия пръстен. Снимаше. Обработваше.</p>
+
+  <p>— 2.998 умножено по 10 на осма степен — каза тя. — Скоростта на светлината в метри на секунда.</p>
+
+  <p>Петров беше застанал без движение. Той не беше физик. Но беше следовател. И следователската му интуиция му казваше, че нещо в тая зала е по-опасно от всяко оръжие, което е виждал.</p>
+
+  <p>— Сашо — каза той тихо. — Кажи ми нещо простичко. Тоя човек — Базил — живял осемстотин и кусур години преди Нютон. Как?</p>
+
+  <p>Вълчев и Ела се спогледаха.</p>
+
+  <p>— Не знаем — каза Вълчев честно. — Но знаем, че е стигнал.</p>
+
+  <div class="ch-fin">✦ Край на Глава Осма ✦</div>
+</div>
+</div>
+
+<!-- ════════════ CHAPTER IX ════════════ -->
+<div class="ch-page" id="ch-9">
+<div class="ch-inner">
+  <div class="ch-label">Глава Девета</div>
+  <h2 class="ch-title">Сатанаел и Голямата Бездна</h2>
+  <div class="ch-sub">13.8 милиарда години · Дуализмът на Вселената · И онова, което физиката не казва</div>
+  <div class="ch-rule"></div>
+
+  <p class="dropcap">Те прекараха два часа в залата. Ела снимаше и анализираше. Вълчев четеше надписите по стените. Петров стоеше близо до входа и слушаше гората отгоре. Теодосий седеше в центъра на залата, до Машината, с ръце в скута — неподвижен, с търпението на някой, чакал тук много пъти.</p>
+
+  <p>В определен момент Ела спря до него. Sedна. Погледна Машината.</p>
+
+  <p>— Брат Теодосий — каза тя. — Имам нужда да ви кажа нещо за Голямото Избухване.</p>
+
+  <p>Старецът я погледна без учудване.</p>
+
+  <p>— Говорете.</p>
+
+  <p>— Преди 13.8 милиарда години — каза тя, — не е имало нищо. Не „пусто пространство" — нищо изобщо. Без материя, без енергия, без пространство, без дори времето. После — в рамките на 10 на степен минус 43 секунди, наречена Планково Время — от нула е станало безкрайно. Съвременната физика може да опише точно какво се е случило след едната секунда. И след първата минута. И след първата година. Не може да опише момента на появата. Самото начало е сингулярност — точка, в която физичните закони спират да работят.</p>
+
+  <p>— Защото — каза Теодосий, — момента е извън физиката.</p>
+
+  <p>— Точно. — Ела се наведе. — Богомилите казват: Бог е нематериален, невидим, абсолютен. Съществуващ <em>преди</em> материята и извън нея. Той е Законът, не Творецът на Закона. Сатанаел е онзи, чието <em>падение</em> е предизвикало материята — паднал от небето, от нематериалното, в бездната, и в акта на падението — сотворил материалния свят. Той е „Demiurgos" — гръцкото название за занаятчия на вселената, използвано от Платон и после от гностиците.</p>
+
+  <div class="science">
+    <p><strong>Квантова Космология и Богомилският Дуализъм:</strong> Физиците Стивън Хокинг и Леонард Мложинов в книгата „Великият дизайн" (2010) пишат, че законите на физиката могат да „предизвикат своето собствено битие от нищото." Но „законите" са нематериални — те са принципи, не субстанции. Паралелът с богомилската метафизика е очевиден: ако „Бог" = фундаменталните закони на реалността, и „Сатанаел" = физичният процес, превърнал тези закони в конкретна, несъвършена материална реалност — тогава богомилската схема не противоречи на съвременната космология. Тя я предхожда с осем века в метафоричен план.</p>
+  </div>
+
+  <p>— Ако приемем богомилската схема като метафора — продължи Ела, — „Бог" е онова, което е отпреди Голямото Избухване и го е детерминирало. Абстрактна нематериална реалност — законите, константите, математическата структура на Вселената. „Сатанаел" е самото Голямо Избухване — акта на материализация, при който нематериалният Принцип е „паднал" в материя, пространство и конкретно Вреe. „Душите" са квантовата информация — закодирана в материята, но с произход отпреди нея. И „спасението"...&nbsp;</p>
+
+  <p>Тя замлъкна.</p>
+
+  <p>— ... е завръщането на информацията към нематериалното — каза Теодосий тихо. — Към онова, което е отпреди материята. Към Отца.</p>
+
+  <p>Ела го погледна.</p>
+
+  <p>— Как знаете за деккохеренцията?</p>
+
+  <p>— Не знам тая дума. — Теодосий леко се усмихна. — Но знам онова, което Богомил е казал, запазено от поколение на поколение: „Когато тялото се върне на пръстта, светлината в него не изчезва — тя се разсейва в небесата. Не унищожена, а освободена. Тоя е единственият смисъл на смъртта."</p>
+
+  <p>Мълчание.</p>
+
+  <p>Вълчев се беше наредил до Ела. Той гледаше Машината — осемте пръстена, централната тъмна сфера — и за пръв път разбра защо е наречена <em>machina caeli</em>. Не само защото описва небето. А защото моделира — в бронз и злато — взаимодействието между материалното и нематериалното. Между Сатанаеловото и Господното. Между видимото и невидимото.</p>
+
+  <p>— Базил — каза той на Теодосий — е стигнал до тия числа. Гравитационната константа. Скоростта на светлината. Как?</p>
+
+  <p>Теодосий се изправи и отиде до третата ниша в стената. Показа фрагмент текст — не символи, а думи на стар гръцки.</p>
+
+  <p>— Базил е бил лекар. Той е измервал тялото дълго. Не само болести — пулс, дишане, температура, цветове, тежест. Той е вярвал — и тая вяра е записана тука — che тялото е Сатанаелово дело, но в него са закодирани Сатанаеловите мерки. Пропорциите на несъвършенството. Ако познаеш мерките, можеш да видиш конструкцията. Ако видиш конструкцията, можеш да я надскочиш.</p>
+
+  <p>— Той е измервал физичните константи чрез наблюдение на природата — каза Ела. — Без съвременни инструменти. Но с методи, достатъчно прецизни, за да стигне до... — тя посочи Машината, — до това.</p>
+
+  <p>— Не само той — каза Теодосий. — Линията от Базил е дълга. Двадесет и осем учителя от 1118 г. до сега. Всеки е добавил нещо. Всеки е измервал, наблюдавал, добавял. Това не е само Базилово — това е хиляда години събирана наука, скрита в религиозна практика. Защото религиозната практика не може да бъде изгорена толкова лесно, колкото книгата.</p>
+
+  <p>Петров влезе в залата от коридора.</p>
+
+  <p>— Трябва да сме наясно с нещо — каза той. — Имате ли начин да излезете от тука по друг път? Различен от влезлия?</p>
+
+  <p>Теодосий го погледна без бързане.</p>
+
+  <p>— Защо питате?</p>
+
+  <p>— Защото имам хора, следящи гората от разсъмване. Преди двадесет минути единият ми съобщи: четирима мъже. Идват в посоката на поляната.</p>
+
+  <div class="ch-fin">✦ Край на Глава Девета ✦</div>
+</div>
+</div>
+
+<!-- ════════════ CHAPTER X ════════════ -->
+<div class="ch-page" id="ch-10">
+<div class="ch-inner">
+  <div class="ch-label">Глава Десета</div>
+  <h2 class="ch-title">Нощта на Преследвачите</h2>
+  <div class="ch-sub">Четирима мъже в тъмнината · Машината, която не може да бъде унищожена</div>
+  <div class="ch-rule"></div>
+
+  <p class="dropcap">Архив беше изпратил четирима. Не пет, не шест — четирима, защото повече биха привлекли внимание в планинска зона с горска охрана. Четирима бяха достатъчни: двама с оперативен опит в полеви условия, един с технически умения за бравите и записите, един — с лингвистичен профил на историк, способен да идентифицира ценното от безполезното в рамките на минути.</p>
+
+  <p>Те бяха излезли от Смолян в 5:00 сутринта. Следвали са Петровата кола — не директно, а с дистанция. Оставили са колата два километра преди Петров. Тръгнали са след тях пеша, с половинчасово закъснение, по паралелна просека.</p>
+
+  <p>Онзи с лингвистичния профил се казваше Кантарини. Той беше виждал снимките на ръкописа — не оригинала, а снимките, направени от полицаите преди ръкописът да бъде иззет. Беше чел и вторичните текстове. Когато Архив го беше питал дали разбира за какво иде реч, Кантарини беше отговорил: „За Машината. Ако съществува."</p>
+
+  <p>— Тя съществува — беше казал Архив.</p>
+
+  <p>Петров беше научен от детинство да слуша горите. Не буквално — но горите имат гласове: щрак на клон, скимтеж на птица, тишина в разгара на птичи пеене. Тишина беше сигналът. Когато птиците замлъкнаха в сектора на юг, той веднага се обади на човека си там. Получи потвърждение: четирима, въоръжени, идват по просеката.</p>
+
+  <p>— Вземете ценното — каза той на Ела. — Снимките, данните, всичко заредено в телефона. Заключете устройствата.</p>
+
+  <p>— Снимките са в облака — каза тя. — Криптирани. Не могат да ги достигнат без паролата.</p>
+
+  <p>— Добре. — Той се обърна към Теодосий. — Другия изход.</p>
+
+  <p>Теодосий кимна и тръгна към противоположната страна на залата. Зад третата ниша от дясно — скрита в самата скала, неличаща дори от метър разстояние — имаше цепка. Достатъчна за един човек. Водеше нагоре — стъпала, по-тесни от предишните, и отгоре светлина.</p>
+
+  <p>— Ела, Сашо — идете. — Петров вдигна пистолета.</p>
+
+  <p>— Ела с мен — каза Теодосий на Ела. — Аз познавам пътя.</p>
+
+  <p>— И ти? — Ела погледна Петров.</p>
+
+  <p>— Аз ще го забавя малко. — Той се усмихна — онова спокойно следователско усмихване, с което хората, виждали много опасност, съобщават, че са спокойни. — Тя е моя работа.</p>
+
+  <div class="orb">✦ ✦ ✦</div>
+
+  <p>Стъпалата излизаха в пролука между два валуна — тясна, но достатъчна. Гората беше пред тях. Октомврийско утринно слънце. Далеч долу — звукове от движение по просеката.</p>
+
+  <p>Те бягаха. Теодосий вървеше с удивителна бързина за неговата възраст — по пътека, видима само за него, скрита между корените и мъха. Ела го следваше с телефон в ръка, Вълчев зад нея.</p>
+
+  <p>Изстрел — от далеч. После мълчание. После гласове.</p>
+
+  <p>Спряха зад голям смърч и изчакаха.</p>
+
+  <p>Пет минути. Десет.</p>
+
+  <p>Петров излезе от просеката с разкъсана яка и леко зачервяване на лявата буза, но без наранявания. Зад него — двама от хората му, с вързани ръце, водещи останалите двама противникови.</p>
+
+  <p>— Двама избягаха — каза той. — Двама хванати. — Огледа ги. — Италиански паспорти. Без оригинални самоличности. — Погледна ги с онзи поглед, с който следователят пита нещо, преди да е задал въпроса. — Ватикански?</p>
+
+  <p>Вълчев погледна хванатите. После погледна Теодосий.</p>
+
+  <p>— Той би знаел по-добре — каза той.</p>
+
+  <p>Теодосий огледа двамата. Погледна дрехите. Обувките. Ръцете. Малко кръстче на китката на едния — едва забележимо, татуирано.</p>
+
+  <p>— Да — каза той спокойно. — Те са от Рим.</p>
+
+  <p>Петров го погледна.</p>
+
+  <p>— Вие знаете за тях?</p>
+
+  <p>— Знаем от 1209 г. — каза Теодосий. — Откакто изпратиха кръстоносен поход срещу братята ни в Прованс.</p>
+
+  <div class="orb">✦ ✦ ✦</div>
+
+  <p>Хванатите бяха предадени на полицейското управление в Смолян — без обяснения за локацията, без споменаване на Машината. Само нападение в гора срещу граждани при прогулка.</p>
+
+  <p>Докато чакаха, Ела провери телефона. Всичко беше заредено. Всички числа от Машината. Всички надписи от стените. Всичко.</p>
+
+  <p>— Не могат да го вземат — каза тя. — Данните са в облака. Дори да вземат устройствата.</p>
+
+  <p>— Но могат да унищожат самата Машина — каза Вълчев тихо. — Ако двамата избягали се върнат с повече хора.</p>
+
+  <p>Теодосий поклати глава.</p>
+
+  <p>— Не могат да намерят входа без ключа. — Той показа посоха. — И дори да влязат — Машината е от бронз и гранит. Тя е издържала хиляда и сто години. Ще издържи и тия.</p>
+
+  <p>— А вие? — попита Ела.</p>
+
+  <p>Теодосий я погледна с онова прозрачносиво спокойствие в очите.</p>
+
+  <p>— Аз имам трима ученика. Те знаят пътя. Знаят числата — наизуст, без запис. — Пауза. — Богомилите са оцелявали хиляда години не защото са скривали в камък, а защото са криели в хора. В хора, в молитви, в числа, предавани от уста на ухо. Камъкът може да се разруши. Но хората — ако знаят — не.</p>
+
+  <div class="ch-fin">✦ Край на Глава Десета ✦</div>
+</div>
+</div>
+
+<!-- ════════════ CHAPTER XI ════════════ -->
+<div class="ch-page" id="ch-11">
+<div class="ch-inner">
+  <div class="ch-label">Глава Единадесета</div>
+  <h2 class="ch-title">Изборът</h2>
+  <div class="ch-sub">Когато истината е по-тежка от живота · И по-важна от институциите</div>
+  <div class="ch-rule"></div>
+
+  <p class="dropcap">Вечерта ги завари в поляната. Четиримата хванати бяха изпратени. Двамата избягали не се бяха върнали — поне не видимо. Петров имаше хора в гората. Засега беше тихо.</p>
+
+  <p>Теодосий беше запалил малък огън в кръга от камъни. Те седяха около него — не заради студа, а заради онова нещо, което огъните правят: събират хората и ги накарват да говорят истини, каквито не биха казали на студено.</p>
+
+  <p>— Трябва да вземем решение — каза Вълчев. — За Машината. За числата. За всичко, което намерихме.</p>
+
+  <p>— Публикуваме — каза Ела веднага.</p>
+
+  <p>— Всичко? — попита Вълчев.</p>
+
+  <p>— Числата. Математиката. Анализа. Без местоположение. Без снимки на структурата. Само данните — те не могат да се оспорят.</p>
+
+  <p>— Кой ще ги оспори? — попита Петров.</p>
+
+  <p>— Всички — каза Вълчев. — Историците ще кажат, че е фалшификат. Физиците ще кажат, че е съвпадение. Институцията в Рим ще каже, че е ерес.</p>
+
+  <p>— Не ми пука — каза Ела. — Числата са истина или не са. Или 6.674 по 10 на минус единадесета степен е гравитационната константа — или не е. Дали е намерена в средновековна пещера в Родопите не променя стойността й.</p>
+
+  <p>Теодосий слушаше. Огъня беше хвърлял светлина по лицето му — сенки, движещи се с дима.</p>
+
+  <p>— Брат Теодосий — обърна се Вълчев към него. — Какво казвате вие?</p>
+
+  <p>Старецът помисли дълго. Не като човек, колебаещ се — като човек, формулиращ нещо, казвано вътрешно хиляди пъти и сега произнасяно за пръв път.</p>
+
+  <p>— Богомил е казал — каза той, — записано в нашата устна традиция: „Истината не бяга. Тя чака. Тя има всичкото Боже търпение. Ние нямаме нейното търпение — затова я смятаме за изгубена, когато само е спяща."</p>
+
+  <p>Пауза.</p>
+
+  <p>— Вие намерихте нещо тая сутрин. Дали то е истина — не аз го казвам. Физиката го казва. Математиката го казва. Аз само пазя. Пазенето ми свърши. Нека върви по света.</p>
+
+  <p>— Значи ни давате разрешение? — попита Ела.</p>
+
+  <p>— Разрешение — каза Теодосий леко. — Каква странна дума, от гледна точка на богомила. Разрешение може да ти даде само институция. А ние нямаме институция. — Пауза. — Имаме само истина. Тя никога не се е нуждаела от разрешение.</p>
+
+  <div class="orb">✦ ✦ ✦</div>
+
+  <p>Преди да тръгнат, Вълчев попита Теодосий едно последно нещо.</p>
+
+  <p>— Какво е казал Богомил — истински. Не историческите документи, не Козма Презвитер, не Анна Комнина — а вашата линия. Какво е запазила тя от него?</p>
+
+  <p>Теодосий погледна огъня. После небето — вече тъмно, звездно, необичайно ясно за октомври. Зверица Орион се издигаше над Родопите — три звезди в пояса, еднакво ярки, еднакво далечни.</p>
+
+  <p>— Казал е едно нещо — каза Теодосий. — Само едно. Всичко останало е следствие от него.</p>
+
+  <p>Той се обърна към тях.</p>
+
+  <p>— „Сатанаел не е зло. Сатанаел е необходимост. Без него нямаше да има форма — нямаше да има свят, нямаше да има тела, нямаше да има любов между хората, защото любовта изисква тяло. Прокълнете Сатанаел и проклинате своята собствена плът. А плътта е само пъта. Не грехът. Пъта. По него вървите. Когато свърши, oставате."</p>
+
+  <p>Тишина.</p>
+
+  <p>— Това — каза Вълчев след дълго — не е ерес. Това е трагедия. Трагедията на паднал, но необходим ангел.</p>
+
+  <p>— Всяка истинска трагедия е необходима — кимна Теодосий. — Без Сатанаел — без материята, без времето, без плътта — нямаше да има история. Нямаше да има ние. — Пауза. — И нямаше да има кой да се завърне при Бога. А Бог — Богомил е казвал — иска завръщане. Не покорство. Завръщане.</p>
+
+  <p>Той се изправи. Наклони им се — ниско, с ръце кръстосани на гърдите. Старият жест. Богомилският поздрав, непроменен от десет века.</p>
+
+  <p>— Пазете се — каза той. — И помнете: знанието, което носите сега, е по-тежко от ръкописа. Ръкописа може да изгори. Знанието — само ако и вие решите да го забравите.</p>
+
+  <p>После се обърна и тръгна към гората. В рамките на три крачки беше изчезнал — не влязъл в гората, а ставайки нейна част, сякаш горатa го беше чакала и го прибрала без шум.</p>
+
+  <p>Петров изгасна огъня. Те тръгнаха надолу.</p>
+
+  <div class="ch-fin">✦ Край на Глава Единадесета ✦</div>
+</div>
+</div>
+
+<!-- ════════════ EPILOGUE ════════════ -->
+<div class="ch-page" id="ch-12">
+<div class="ch-inner">
+  <div class="ch-label">Епилог</div>
+  <h2 class="ch-title">Тайната, Която Живее</h2>
+  <div class="ch-sub">Шест месеца по-късно · И хиляда години по-рано · И едновременно</div>
+  <div class="ch-rule"></div>
+
+  <p class="dropcap">Статията беше публикувана в <em>Nature</em> на 21 декември — зимното слънцестоене. Ела не беше избрала датата случайно. Заглавието беше: „Математически константи в старобългарски средновековни текстове: случаен артефакт или кодирано знание?" Авторите: д-р Е. Борисова, проф. А. Вълчев, с благодарности към „анонимен исторически архив в Родопска България". Без местоположение. Без снимки на Машината. Без Теодосий.</p>
+
+  <p>Само числата.</p>
+
+  <p>Числата бяха достатъчни.</p>
+
+  <p>В първите четиридесет и осем часа статията беше споделена над двеста хиляди пъти. Коментарите в академичните форуми бяха яростни. Физиците от Принстън, Кеймбридж и Мюнхен я цитираха внимателно. Историците я оспорвали масово — „невъзможно", „измама", „провокация". Теолозите мълчаха с онова характерно мълчание, с което институции обработват неудобно знание: не отричане, а изчакване. В Reddit бяха отворени сто и петдесет нишки. В Twitter — хиляди.</p>
+
+  <p>Ела ги четеше с кафе. Смееше се на горе-долу петдесет процента от тях.</p>
+
+  <p>Вълчев не ги четеше. Той пишеше — не статия, а книга. Книга без академичен апарат, без бележки под линия, без претенции за научна строгост. Само история. Историята на свещеника Богомил, на Базил Лекаря, на хиляда годишната тишина.</p>
+
+  <div class="orb">✦ ✦ ✦</div>
+
+  <p>В Рим, в малкия кабинет без официално съществуване, Архив прочете статията в <em>Nature</em> три пъти. После я остави на масата. Написа едно изречение на лист и го подпали над пепелника. Сепна очи. Помисли.</p>
+
+  <p>Хроника влезе.</p>
+
+  <p>— Двамата са освободени — каза той. — Италиански паспорти — не са разпознати. Нищо официално. Смоляните не знаят.</p>
+
+  <p>— Статията? — попита Архив.</p>
+
+  <p>— Публикувана. Вирусна. Неможе да бъде спряна.</p>
+
+  <p>Архив пое дъх.</p>
+
+  <p>— Тогава — нищо. Правим нищо.</p>
+
+  <p>Хроника го погледна учудено.</p>
+
+  <p>— Но числата са...</p>
+
+  <p>— Числата са истина или не са — каза Архив. — Ако са истина — ние не можем да ги унищожим. Ако не са — ще бъдат оборени от самата наука. В нито един от двата случая нашата намеса е смислена.</p>
+
+  <p>Той стана и отиде до фалшивия прозорец. LED светлина, имитираща Римско пладне.</p>
+
+  <p>— Нашите предшественици са изгаряли книги — каза той тихо. — Изгаряли са хора. Изгаряли са ереси. И ереста е живяла. Хиляда и сто години. — Пауза. — Може би — добавi той, почти шепнешком, — трябва да се запитаме защо.</p>
+
+  <p>— Защото е истина? — прошепна Хроника.</p>
+
+  <p>Архив стоеше с гръб към него. Не отговори веднага. Когато отговори, гласът му беше по-тих, по-стар, по-уморен.</p>
+
+  <p>— Защото е необходима — каза той. — Точно, каквото Богомил е казал. Едно без другото не може. Може би — и институцията не може без ереста. Може би — и ние сме необходими само дотогава, докато я пазим. И ако я пуснем...</p>
+
+  <p>Той не довърши. Не трябваше.</p>
+
+  <div class="orb">✦ ✦ ✦</div>
+
+  <p>В кръглата зала под Родопите, брат Теодосий седеше до Машината и я слушаше. Бронзовите пръстени се въртяха — бавно, равномерно, смазани от ръце, смазвали ги сто и двадесет пет поколения. Звукът им беше почти неразличим — само ако сложиш ухо до метала го чуваш. Тих, постоянен, ритмичен. Като пулс.</p>
+
+  <p>Теодосий затвори очи.</p>
+
+  <p>Той не знаеше дали богомилите са открили Истината. Никой не можеше да знае. Той знаеше само едно: те са я търсели с цялото си сърце, с цялото си тяло, с цялата си съпротива срещу света, в когото са живели. Те са я търсели, докато ги изгаряли. Докато ги прокъдвали. Докато ги прокълвали от амвоните на черкви, изградени от Сатанаелов камък.</p>
+
+  <p>И истината — ако такова нещо съществуваше — е оцеляла. В числа. В камъни. В Машина под Родопите. В стар монах с посох от смърч. В алгоритъм, кръстен на Козма Презвитер, написал думите срещу богомилите и съхранил единственото подробно описание на тяхното учение.</p>
+
+  <p>Ирония, мислеше Теодосий. Чиста, прекрасна ирония. Враговете са пазели истината на враговете. Защото истината не избира страна.</p>
+
+  <p>Защото истината не е нито Господня, нито Сатанаелова.</p>
+
+  <p>Тя е просто истина.</p>
+
+  <div class="orb">✦ ✦ ✦</div>
+
+  <blockquote>„Богомилизмът е загинал като религия.<br>Като въпрос — никога."</blockquote>
+
+  <div class="final-end">✦ &ensp; Край &ensp; ✦</div>
+
+  <div class="hist-note">
+    <div class="hist-note-label">Историческа Бележка на Автора</div>
+    <p>Богомилизмът е реална историческа движение, основано в България около 940-950 г. от свещеник на име Богомил по времето на цар Петър I. Interrogatio Iohannis — „Книгата на Тайната Вечеря" — е реален текст. Два ръкописа са известни: един в Националната библиотека на Австрия (Виена) и един в архивите на Инквизицията в Каркасон, Франция. Базил Лекарят е реална историческа личност, подробно описан от Анна Комнина в нейната <em>Алексиада</em>. Изгорен е на Хиподрума в Константинопол около 1118 г. Синодиконът на цар Борил (1211 г.) осъжда официално богомилизма в България и е вписан в Регистъра на паметта на ЮНЕСКО. Стечките — боснийско-херцеговинските средновековни надгробни камъни — са вписани в Световното наследство на ЮНЕСКО. Доминиканецът Рейние Сакони (ок. 1250 г.) пише: „Всички еретически църкви на Запада имат своя произход в България." Всичко останало — персонажите, Машината, лабораторията, Архивът, Теодосий — е художествена фантазия, вдъхновена от тези факти.</p>
+  </div>
+
+  <div class="ch-fin" style="margin-top:2rem;">✦ САТАНАЕЛ: Кодът на Богомилите · Край ✦</div>
+</div>
+</div>
+
+</div><!-- /reader -->
+
+<script>
+const TOTAL = 13;
+let cur = 0;
+
+function openReader(){
+  document.getElementById('cover').style.display='none';
+  document.getElementById('reader').style.display='block';
+  render();
+}
+
+function render(){
+  document.querySelectorAll('.ch-page').forEach((p,i)=>{
+    p.classList.toggle('active', i===cur);
+  });
+  document.getElementById('prevBtn').disabled = cur===0;
+  document.getElementById('nextBtn').disabled = cur===TOTAL-1;
+  document.getElementById('barCount').textContent = (cur+1)+' / '+TOTAL;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function nextCh(){ if(cur<TOTAL-1){cur++;render();} }
+function prevCh(){ if(cur>0){cur--;render();} }
+function goTo(n){ cur=n; render(); closeToc(); }
+function openToc(){ document.getElementById('toc-overlay').style.display='block'; }
+function closeToc(){ document.getElementById('toc-overlay').style.display='none'; }
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') nextCh();
+  if(e.key==='ArrowLeft') prevCh();
+  if(e.key==='Escape') closeToc();
+});
+</script>
+</body>
+</html>
